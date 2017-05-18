@@ -1,3 +1,30 @@
 TODO:
 1. add --genome option for allowing multiple hits, should eliminate detection/reporting of some unexpected_features; current assumption is that each sequence has at most 1 RNA
-2. make a decision about whether bits/nt should be calculated based on summed score of all hits; currently it's based on score of best hit only; may want to add column that gives summed bits instead of just bits for best hit
+
+2. Idea for subdividing multiple-hits into multiple categories based on
+the lengths of the 'model-gap' and the 'sequence-gap'. First, I'd need
+to put the hits in order, then for the region between each two hits,
+determine:
+'model_gap' - number of model positions missing between end of hit1
+              and beginning of hit2
+'sequence_gap' - number of sequence positions (nts) missing between end
+                 of hit1 and beginning of hit2
+
+There are 4 cases worth differentiating:
+
+case 1: possible intron:
+        model_gap <= X1 and sequence_gap >  Y1
+
+case 2: 'large' insert:
+        model_gap <= X1 and sequence_gap <= Y1
+
+case 3: model deletion (misassembly?):
+        model_gap > X1 && sequence_gap <= Y2
+
+case 4: nonhomologous region (misassembly?):
+        model_gap > X1 && sequence_gap > Y2
+
+Guesses for default values
+X1: 10
+Y1: 30
+Y2: 10
