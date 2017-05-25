@@ -126,8 +126,8 @@ then go over and make a new release from ribotyper-v1's `develop` branch:
    $ git checkout -b release-0.1 develop
      # change version numbers to 0.1; also dates, copyrights
      # version and date in ribotyper.pl, version and date in 00README.txt
-     # rerun sample run in 00README.txt and update output, 
-     # update testfiles/test.ribotyper.long.out file
+     # Go through entire 00README.txt: rerun sample runs, update output
+     # update testfiles/test.ribotyper.long.out file.
    $ git commit -a -m "Version number bumped to 0.1"
      # do and commit any other work needed to test/stabilize ribotyper release.
 ```
@@ -191,7 +191,7 @@ release branch.
    $ git checkout -b hotfix-0.04 master                 
      # change version numbers to 0.04; also dates, copyrights
      # version and date in ribotyper.pl, version and date in 00README.txt
-     # rerun sample run in 00README.txt and update output, 
+     # Go through entire 00README.txt: rerun sample runs, update output
      # update testfiles/test.ribotyper.long.out file
    $ git commit -a -m "Version number bumped to 0.04"
 ```
