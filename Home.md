@@ -12,7 +12,7 @@ and to set up your environment:
 Add the following lines to your .bashrc file, replacing PATH-TO-RIBOTYPER-CLONE and PATH-TO-EPN-OPTIONS-CLONE to the directories created by the git clone commands above:
 ```bash
 export RIBODIR="PATH-TO-RIBOTYPER-CLONE"
-export EPNOPTDIR=PATH-TO-EPN-OPTIONS-CLONE
+export EPNOPTDIR="PATH-TO-EPN-OPTIONS-CLONE"
 export PERL5LIB="$RIBODIR:$EPNOPTDIR:$PERL5LIB"
 export PATH="$RIBODIR:$PATH"
 ```
