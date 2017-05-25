@@ -38,7 +38,7 @@ For information about our git workflow, read on.
 
 # **git workflow**
 
-Bio-Easel uses the popular git workflow that's often just called
+Ribotyper uses the popular git workflow that's often just called
 "git flow". Go read the [2010 blog post by Vincent
 Driessen](http://nvie.com/posts/a-successful-git-branching-model/)
 that describes it. But we use it with the difference that 
@@ -224,7 +224,7 @@ ________________________________________________________________
 ________________________________________________________________
 ## **Summary of main principles**
 
-There are two long-lived Bio-Easel branches: `origin/master`, and `origin/develop`. All other branches
+There are two long-lived Ribotyper branches: `origin/master`, and `origin/develop`. All other branches
 have limited lifetimes.
 
 `master` is stable.  Every commit object on `master` is a tagged
