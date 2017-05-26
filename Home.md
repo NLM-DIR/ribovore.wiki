@@ -169,7 +169,12 @@ When the release is ready we need to merge the epn-options release branch:
    $ git push origin 0.03
    $ git tag -a -m "Tags epn-options 0.03 for ribotyper-0.1 release" ribotyper-0.1  # This records that ribotyper-0.1 depends on epn-options 0.03
    $ git push origin ribotyper-0.1
+       # Now merge release branch back to develop...
+   $ git checkout develop
+   $ git merge --no-ff -m "Merges release-0.03 branch into develop" release-0.03
    $ git push
+   $ git branch -d release-0.03
+   $ git push origin --delete release-0.03
 ```
 
 and finally, we do the same pattern on ribotyper itself (see above 'When you're finished merge the ribotyper release branch as follows')
