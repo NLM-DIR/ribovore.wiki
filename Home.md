@@ -152,7 +152,7 @@ Alternatively, what if our new release depends on some new features in epn-optio
    $ cd epn-options
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.03 develop
-     # change version number to 0.04 at one place at top of each README and 
+     # change version number to 0.03 at one place at top of each README and 
      # epn-options.pm. Update date in README.
    $ git commit -a -m "Version number bumped to 0.03"
      # do and commit any other work needed to test/stabilize epn-options release
