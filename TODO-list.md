@@ -1,7 +1,9 @@
 TODO:
-1. add --genome option for allowing multiple hits, should eliminate detection/reporting of some unexpected_features; current assumption is that each sequence has at most 1 RNA
+1. port output file handling from dnaorg to ribotyper and use in ribosensor and ribotyper
 
-2. Idea for subdividing multiple-hits into multiple categories based on
+2. add --genome option for allowing multiple hits, should eliminate detection/reporting of some unexpected_features; current assumption is that each sequence has at most 1 RNA
+
+3. Idea for subdividing multiple-hits into multiple categories based on
 the lengths of the 'model-gap' and the 'sequence-gap'. First, I'd need
 to put the hits in order, then for the region between each two hits,
 determine:
