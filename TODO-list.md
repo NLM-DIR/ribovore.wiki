@@ -30,3 +30,5 @@ Guesses for default values
 X1: 10
 Y1: 30
 Y2: 10
+
+4. For multiple hits it might be a good idea to differentiate gaps at the beginning/ends of the alignments (terminal gaps) from internal gaps in the middle of the alignment.
