@@ -19,7 +19,7 @@ export PATH="$RIBODIR:$PATH"
 Or the following lines to your .cshrc file
 ```bash
 setenv RIBODIR "PATH-TO-RIBOTYPER-CLONE"
-setenv EPNOPTSDIR "PATH-TO-EPN-OPTIONS-CLONE"
+setenv EPNOPTDIR "PATH-TO-EPN-OPTIONS-CLONE"
 setenv PERL5LIB "$RIBODIR":"$EPNOPTDIR":"$PERL5LIB"
 setenv PATH "$RIBODIR":"$PATH"
 ```
