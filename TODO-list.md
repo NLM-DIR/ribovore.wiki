@@ -36,3 +36,5 @@ Y2: 10
 5. For each model, determine the average score per position for both HMM and CM and then enforce 'low score thresholds' based on the model position span of the hit and the average score for that span. Examples of low scores that should go away are listed as the 10 submitter errors in SUB2733328 in /panfs/pan1/infernal/notebook/17_0614_ribo_gpipe_implementation/00LOG.txt on 6/19/17.
 
 6. Add a third round of searches using a CM for sequences that have >=1 unexpected feature (or >=1 of a subset of unexpected features, e.g. MultipleHits, LowScore, LowCoverage, (maybe more))
+
+7. Simplify detection of best hit to the way that cmsearch_deoverlap does it.
