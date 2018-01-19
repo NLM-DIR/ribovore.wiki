@@ -37,4 +37,7 @@ Y2: 10
 
 6. Add a third round of searches using a CM for sequences that have >=1 unexpected feature (or >=1 of a subset of unexpected features, e.g. MultipleHits, LowScore, LowCoverage, (maybe more))
 
-7. Simplify detection of best hit to the way that cmsearch_deoverlap does it.
+7. Consider having different entropy-weighted models for second stage with default settings (HMM based), either with default entropy weighting from the CM or something between that and --enone. I think this may reduce splitting of long hits into multiple hits.
+
+COMPLETED TODOs:
+[3b0400f] COMPLETED Simplify detection of best hit to the way that cmsearch_deoverlap does it.
