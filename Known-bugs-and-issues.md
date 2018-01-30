@@ -1,0 +1,1 @@
+* Ribolengthchecker does not look in directory the modelinfo file is in for the model file when -i is used, it only looks in $RIBODIR/model
