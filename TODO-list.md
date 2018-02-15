@@ -33,6 +33,8 @@ Y2: 10
 
 4. For multiple hits it might be a good idea to differentiate gaps at the beginning/ends of the alignments (terminal gaps) from internal gaps in the middle of the alignment. >X nucleotides not covered by a hit alignment at the beginning or end may be a sign of a problematic sequence, or it could be an intron at beginning or end of sequence. It would be difficult to differentiate these two possibilities, you could use insert frequency at each position, or make a sequence problematic if >x nucleotides uncovered at beginning AND end.
 
+Idea for generating empirical probability distribution that each RF position is 'missed' (not contained within a hit) by ribotyper: emit N sequences (probably unaligned, but aligned would be faster but less appropriate), align them to the model, run ribotyper on them (or the equivalent algorithm) and count how many times each position is and is not included in the resulting set of alignments (1 or more). If N is high enough this gives a probability of each position being counted. I don't think there's an easy way to get this analytically like with QDB.
+
 5. For each model, determine the average score per position for both HMM and CM and then enforce 'low score thresholds' based on the model position span of the hit and the average score for that span. Examples of low scores that should go away are listed as the 10 submitter errors in SUB2733328 in /panfs/pan1/infernal/notebook/17_0614_ribo_gpipe_implementation/00LOG.txt on 6/19/17.
 
 6. Add a third round of searches using a CM for sequences that have >=1 unexpected feature (or >=1 of a subset of unexpected features, e.g. MultipleHits, LowScore, LowCoverage, (maybe more))
