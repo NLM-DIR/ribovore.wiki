@@ -41,5 +41,7 @@ Idea for generating empirical probability distribution that each RF position is 
 
 7. Consider having different entropy-weighted models for second stage with default settings (HMM based), either with default entropy weighting from the CM or something between that and --enone. I think this may reduce splitting of long hits into multiple hits.
 
+8. Consider parsing alignments, for detecting inserts in HMM mode, and inserts and ELs in CM alignment mode, would require I keep cmsearch output in memory... not sure if it's worth it.
+
 COMPLETED TODOs:
 [3b0400f] COMPLETED Simplify detection of best hit to the way that cmsearch_deoverlap does it.
