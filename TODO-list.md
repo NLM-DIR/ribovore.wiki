@@ -31,6 +31,8 @@ X1: 10
 Y1: 30
 Y2: 10
 
+Good example seqs: KY652376.1 LSU with 9 group I introns 
+
 4. For multiple hits it might be a good idea to differentiate gaps at the beginning/ends of the alignments (terminal gaps) from internal gaps in the middle of the alignment. >X nucleotides not covered by a hit alignment at the beginning or end may be a sign of a problematic sequence, or it could be an intron at beginning or end of sequence. It would be difficult to differentiate these two possibilities, you could use insert frequency at each position, or make a sequence problematic if >x nucleotides uncovered at beginning AND end.
 
 Idea for generating empirical probability distribution that each RF position is 'missed' (not contained within a hit) by ribotyper: emit N sequences (probably unaligned, but aligned would be faster but less appropriate), align them to the model, run ribotyper on them (or the equivalent algorithm) and count how many times each position is and is not included in the resulting set of alignments (1 or more). If N is high enough this gives a probability of each position being counted. I don't think there's an easy way to get this analytically like with QDB. (This isn't just the expected occupancy because we're interested in finding out which positions are likely to be skipped in a sequence where there are more than 1 hits.)
