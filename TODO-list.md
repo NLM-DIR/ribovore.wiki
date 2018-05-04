@@ -1,4 +1,9 @@
 TODO:
+Minor things:
+- modify DuplicatedRegion output message to include regions of sequence involved in the two duplicated regions
+
+Major things:
+
 1. port output file handling from dnaorg to ribotyper and use in ribosensor and ribotyper
 
 2. add --genome option for allowing multiple hits, should eliminate detection/reporting of some unexpected_features; current assumption is that each sequence has at most 1 RNA
