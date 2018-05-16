@@ -50,5 +50,7 @@ Idea for generating empirical probability distribution that each RF position is 
 
 8. Consider parsing alignments, for detecting inserts in HMM mode, and inserts and ELs in CM alignment mode, would require I keep cmsearch output in memory... not sure if it's worth it.
 
+9. An idea for identifying repeated regions (duplicate regions) that are currently missed by the tool (see Barbara's email 5/16/18, and KM213671.1 which has a repeat from 545..590 and 585..630: when in normal mode (HMM alignment) for all inserts of length > N (20?) or (possibly) regions with very low posterior probability, extract the region and name it in a specific way that includes the model positions it spans, search it again, get results and see if make sense with respect to original model span, or if they indicate a problem with the sequence. You might even be able to do this with CM alignments, with ELs in addition to inserts. If this worked with CM alignments, then it would address one of the problems with CM alignment - that they allow 'bad' sequence to be incorporated into the main alignment in an EL or something like that.
+
 COMPLETED TODOs:
 [3b0400f] COMPLETED Simplify detection of best hit to the way that cmsearch_deoverlap does it.
