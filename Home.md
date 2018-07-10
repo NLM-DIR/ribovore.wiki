@@ -5,6 +5,7 @@ Ribotyper depends on epn-options, also at github. To clone a Ribotyper repositor
 ```bash
    $ git clone https://github.com/nawrockie/ribotyper-v1.git
    $ git clone https://github.com/nawrockie/epn-options.git
+   $ git clone https://github.com/nawrockie/epn-ofile.git
 ```
 
 and to set up your environment:
@@ -13,6 +14,7 @@ Add the following lines to your .bashrc file, replacing PATH-TO-RIBOTYPER-CLONE 
 ```bash
 export RIBODIR="PATH-TO-RIBOTYPER-CLONE"
 export EPNOPTDIR="PATH-TO-EPN-OPTIONS-CLONE"
+export EPNOFILEDIR="PATH-TO-EPN-OFILE-CLONE"
 export PERL5LIB="$RIBODIR:$EPNOPTDIR:$PERL5LIB"
 export PATH="$RIBODIR:$PATH"
 ```
@@ -20,6 +22,7 @@ Or the following lines to your .cshrc file
 ```bash
 setenv RIBODIR "PATH-TO-RIBOTYPER-CLONE"
 setenv EPNOPTDIR "PATH-TO-EPN-OPTIONS-CLONE"
+setenv EPNOFILEDIR "PATH-TO-EPN-OFILE-CLONE"
 setenv PERL5LIB "$RIBODIR":"$EPNOPTDIR":"$PERL5LIB"
 setenv PATH "$RIBODIR":"$PATH"
 ```
