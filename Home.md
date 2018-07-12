@@ -1,11 +1,12 @@
 # **initial checkout**
 
-Ribotyper depends on epn-options, also at github. To clone a Ribotyper repository for the first time, and get it set up:
+Ribotyper depends on epn-options, epn-ofile, and epn-test also at github. To clone a Ribotyper repository for the first time, and get it set up:
 
 ```bash
    $ git clone https://github.com/nawrockie/ribotyper-v1.git
    $ git clone https://github.com/nawrockie/epn-options.git
    $ git clone https://github.com/nawrockie/epn-ofile.git
+   $ git clone https://github.com/nawrockie/epn-test.git
 ```
 
 and to set up your environment:
@@ -15,7 +16,8 @@ Add the following lines to your .bashrc file, replacing PATH-TO-RIBOTYPER-CLONE 
 export RIBODIR="PATH-TO-RIBOTYPER-CLONE"
 export EPNOPTDIR="PATH-TO-EPN-OPTIONS-CLONE"
 export EPNOFILEDIR="PATH-TO-EPN-OFILE-CLONE"
-export PERL5LIB="$RIBODIR:$EPNOPTDIR:$PERL5LIB"
+export EPNTESTDIR="PATH-TO-EPN-TEST-CLONE"
+export PERL5LIB="$RIBODIR:$EPNOPTDIR:$EPNTESTDIR:$PERL5LIB"
 export PATH="$RIBODIR:$PATH"
 ```
 Or the following lines to your .cshrc file
@@ -23,7 +25,7 @@ Or the following lines to your .cshrc file
 setenv RIBODIR "PATH-TO-RIBOTYPER-CLONE"
 setenv EPNOPTDIR "PATH-TO-EPN-OPTIONS-CLONE"
 setenv EPNOFILEDIR "PATH-TO-EPN-OFILE-CLONE"
-setenv PERL5LIB "$RIBODIR":"$EPNOPTDIR":"$PERL5LIB"
+setenv PERL5LIB "$RIBODIR":"$EPNOPTDIR":"$EPNTESTDIR":"$PERL5LIB"
 setenv PATH "$RIBODIR":"$PATH"
 ```
 
@@ -34,6 +36,10 @@ To switch to develop branches:
    $ cd ribotyper-v1
    $ git checkout develop
    $ cd ../epn-options
+   $ git checkout develop
+   $ cd ../epn-ofile
+   $ git checkout develop
+   $ cd ../epn-test
    $ git checkout develop
 ```   
 
@@ -103,21 +109,29 @@ ________________________________________________________________
 ## **Making a release**
 
 To make a release, you're going to make a *release branch* of the
-code, and of the epn-options repo if you made changes there as well.
+code, and of the epn-options, epn-ofile and epn-test repos if you made changes there as well.
 You assign appropriate version numbers to each, test and
 stabilize. When everything is ready, you merge to `master` and tag
 that commit with the version number; then you also merge back to
 `develop`, and delete the release branch.
 
 For example, here's the git flow for a ribotyper-v1 release, depending on
-epn-options. Suppose ribotyper is currently at 0.03, and epn-options is currently at
+epn-options, epn-ofile and epn-test. Suppose ribotyper is currently at 0.03, and epn-options, epn-ofile and epn-test are all currently at
 0.02. Suppose we decide this release will be ribotyper 0.1, and it does not
-depend on any new features in epn-options, so we can use the last stable epn-options release as it is (this will be the head of the master epn-options git repo, which is what you should be using unless you made changes in epn-options). To proceed we first go over to epn-options and just make a tag: 
+depend on any new features in epn-options, epn-ofile, or epn-test, so we can use the last stable epn-options, epn-ofile and epn-test releases as they are (this will be the head of the master epn-options, epn-ofile and epn-test git repos, which is what you should be using unless you made changes in any of those repos). To proceed we first go over to epn-options, epn-ofile and epn-test and just make tags: 
 
 ```bash
    $ cd epn-options
    $ git checkout master
    $ git tag -a -m "Tags epn-options 0.02 for ribotyper-0.1 release" ribotyper-0.1
+   $ git push origin ribotyper-0.1
+   $ cd epn-ofile
+   $ git checkout master
+   $ git tag -a -m "Tags epn-ofile 0.02 for ribotyper-0.1 release" ribotyper-0.1
+   $ git push origin ribotyper-0.1
+   $ cd epn-test
+   $ git checkout master
+   $ git tag -a -m "Tags epn-test 0.02 for ribotyper-0.1 release" ribotyper-0.1
    $ git push origin ribotyper-0.1
 ```
 
