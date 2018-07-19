@@ -1,6 +1,6 @@
-TODO:
-Minor things:
-- modify DuplicatedRegion output message to include regions of sequence involved in the two duplicated regions
+- ribotrainer.pl: determines per-position statistics for each model
+- rework models and modelinfo file: shouldn't need each individual model file, hopefully can put riboaligner model names into ribotyper model info file, so we only need 1 modelinfo file
+
 
 To use when classifying gap types, as a way of determining which model regions are expected to be missed when there are multiple hits:
 Idea for generating empirical probability distribution that each RF position is 'missed' (not contained within a hit) by ribotyper: emit N sequences (probably unaligned, but aligned would be faster but less appropriate), align them to the model, run ribotyper on them (or the equivalent algorithm) and count how many times each position is and is not included in the resulting set of alignments (1 or more). If N is high enough this gives a probability of each position being counted. I don't think there's an easy way to get this analytically like with QDB. (This isn't just the expected occupancy because we're interested in finding out which positions are likely to be skipped in a sequence where there are more than 1 hits.)
@@ -25,3 +25,4 @@ COMPLETED TODOs:
 [3b0400f] COMPLETED Simplify detection of best hit to the way that cmsearch_deoverlap does it.
 [330cf73]ish, July 5, 2018 COMPLETED: port output file handling from dnaorg to ribotyper and use in ribosensor and ribotyper (epn-ofile.pm integration)
 [84b4969] subdividing multiple-hits into multiple categories
+[bd2bd32] July 18, 2018- modify DuplicatedRegion output message to include regions of sequence involved in the two duplicated regions
