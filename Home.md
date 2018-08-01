@@ -234,12 +234,20 @@ finishing procedure is just like a release:
     $ git branch -d hotfix-0.04
 ```
 
-And make a tag in epn-options:
+And make a tag in epn-options, epn-ofile and epn-test:
 
 ```bash
    $ cd epn-options
    $ git checkout master
    $ git tag -a -m "Tags epn-options-0.02 for ribotyper-0.04 release" ribotyper-0.04
+   $ git push origin ribotyper-0.04
+   $ cd epn-ofile
+   $ git checkout master
+   $ git tag -a -m "Tags epn-ofile-0.02 for ribotyper-0.04 release" ribotyper-0.04
+   $ git push origin ribotyper-0.04
+   $ cd epn-test
+   $ git checkout master
+   $ git tag -a -m "Tags epn-test-0.02 for ribotyper-0.04 release" ribotyper-0.04
    $ git push origin ribotyper-0.04
 ```
 
