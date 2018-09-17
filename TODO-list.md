@@ -1,3 +1,4 @@
+- to save disk space: if --keep not used, pipe cmsearch output to /dev/null, will have to update ribo_RunCmsearchOrCmalign{Wrapper,}() to deal with this, though, which isn't trivial
 - ribotrainer.pl: determines per-position statistics for each model
 - rework models and modelinfo file: shouldn't need each individual model file, hopefully can put riboaligner model names into ribotyper model info file, so we only need 1 modelinfo file
 - have all scripts that accept -p somehow collect and sum CPU time and report that so we know exactly how much CPU time was spent by all workers, instead of just by the main process.
