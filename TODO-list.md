@@ -1,3 +1,4 @@
+- ribodbmaker: fix .pass.mdlspan.survtbl file so it includes sequences that FAIL only due to mdlspan, as well as all passing seqs
 - add model training alignments
 - to save disk space: if --keep not used, pipe cmsearch output to /dev/null, will have to update ribo_RunCmsearchOrCmalign{Wrapper,}() to deal with this, though, which isn't trivial
 - ribotrainer.pl: determines per-position statistics for each model
