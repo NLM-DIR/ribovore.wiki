@@ -144,8 +144,9 @@ then go over and make a new release from ribotyper-v1's `develop` branch:
      # change version numbers to 0.1; also dates, copyrights
      # version and date in .pl scripts (including non-ribo ones), version and date in 00README.txt
      # Go through entire 00README.txt: rerun sample runs, update output
-     # update testfiles/test.ribotyper.long.out file and testfiles/test.ribotyper.short.out file
-   $ git commit -a -m "Version number bumped to 0.1"
+     # update testfiles/test.ribotyper.long.out file and testfiles/test.ribotyper.short.out file.
+     # Update version in alipos-apos-to-uapos.pl and alipid-taxinfo-analyze.pl.
+  $ git commit -a -m "Version number bumped to 0.1"
      # do and commit any other work needed to test/stabilize ribotyper release.
 ```
 When you're finished merge the ribotyper release branch as follows:
