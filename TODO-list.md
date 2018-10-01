@@ -1,20 +1,31 @@
+Short-term:
+- ribosensor: remove unnecessary output files by default
+
+- ribosensor: incorporate -p option int
+
 - ribodbmaker: fix .pass.mdlspan.survtbl file so it includes sequences that FAIL only due to mdlspan, as well as all passing seqs
+
 - add model training alignments
-- to save disk space: if --keep not used, pipe cmsearch output to /dev/null, will have to update ribo_RunCmsearchOrCmalign{Wrapper,}() to deal with this, though, which isn't trivial
-- ribotrainer.pl: determines per-position statistics for each model
+
+- to save disk space: if --keep not used, pipe cmsearch output to /dev/null, will have to update ribo_RunCmsearchOrCmalign{Wrapper,}() to deal with this, though
+
 - rework models and modelinfo file: shouldn't need each individual model file, hopefully can put riboaligner model names into ribotyper model info file, so we only need 1 modelinfo file
+
 - have all scripts that accept -p somehow collect and sum CPU time and report that so we know exactly how much CPU time was spent by all workers, instead of just by the main process.
+
+- ribotrainer.pl: determines per-position statistics for each model, including 'probability' each position/region is included in HMM alignment if at terminii and interal (2 separate calculations)
+For each model, determine the average score per position for both HMM and CM and then enforce 'low score thresholds' based on the model position span of the hit and the average score for that span. Examples of low scores that should go away are listed as the 10 submitter errors in SUB2733328 in /panfs/pan1/infernal/notebook/17_0614_ribo_gpipe_implementation/00LOG.txt on 6/19/17.
+
 
 To use when classifying gap types, as a way of determining which model regions are expected to be missed when there are multiple hits:
 Idea for generating empirical probability distribution that each RF position is 'missed' (not contained within a hit) by ribotyper: emit N sequences (probably unaligned, but aligned would be faster but less appropriate), align them to the model, run ribotyper on them (or the equivalent algorithm) and count how many times each position is and is not included in the resulting set of alignments (1 or more). If N is high enough this gives a probability of each position being counted. I don't think there's an easy way to get this analytically like with QDB. (This isn't just the expected occupancy because we're interested in finding out which positions are likely to be skipped in a sequence where there are more than 1 hits.)
 
-Major things:
+Major, longer term, things:
 
 1. add --genome option for allowing multiple hits, should eliminate detection/reporting of some unexpected_features; current assumption is that each sequence has at most 1 RNA
 
 2. For multiple hits it might be a good idea to differentiate gaps at the beginning/ends of the alignments (terminal gaps) from internal gaps in the middle of the alignment. >X nucleotides not covered by a hit alignment at the beginning or end may be a sign of a problematic sequence, or it could be an intron at beginning or end of sequence. It would be difficult to differentiate these two possibilities, you could use insert frequency at each position, or make a sequence problematic if >x nucleotides uncovered at beginning AND end.
 
-3. For each model, determine the average score per position for both HMM and CM and then enforce 'low score thresholds' based on the model position span of the hit and the average score for that span. Examples of low scores that should go away are listed as the 10 submitter errors in SUB2733328 in /panfs/pan1/infernal/notebook/17_0614_ribo_gpipe_implementation/00LOG.txt on 6/19/17.
 
 4. Add a third round of searches using a CM for sequences that have >=1 unexpected feature (or >=1 of a subset of unexpected features, e.g. MultipleHits, LowScore, LowCoverage, (maybe more))
 
