@@ -1,4 +1,6 @@
 Short-term:
+- add option to skip model span table creation
+
 - ribosensor: remove unnecessary output files by default
 
 - ribosensor: incorporate -p option int
