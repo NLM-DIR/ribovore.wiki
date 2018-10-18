@@ -1,19 +1,8 @@
 Short-term:
-- add option to skip model span table creation
-
-- ribosensor: remove unnecessary output files by default
-
 - ribosensor: incorporate -p option int
-
-- ribodbmaker: fix .pass.mdlspan.survtbl file so it includes sequences that FAIL only due to mdlspan, as well as all passing seqs
-
-- add model training alignments
-
-- to save disk space: if --keep not used, pipe cmsearch output to /dev/null, will have to update ribo_RunCmsearchOrCmalign{Wrapper,}() to deal with this, though
 
 - rework models and modelinfo file: shouldn't need each individual model file, hopefully can put riboaligner model names into ribotyper model info file, so we only need 1 modelinfo file
 
-- have all scripts that accept -p somehow collect and sum CPU time and report that so we know exactly how much CPU time was spent by all workers, instead of just by the main process.
 
 - ribotrainer.pl: determines per-position statistics for each model, including 'probability' each position/region is included in HMM alignment if at terminii and interal (2 separate calculations)
 For each model, determine the average score per position for both HMM and CM and then enforce 'low score thresholds' based on the model position span of the hit and the average score for that span. Examples of low scores that should go away are listed as the 10 submitter errors in SUB2733328 in /panfs/pan1/infernal/notebook/17_0614_ribo_gpipe_implementation/00LOG.txt on 6/19/17.
@@ -40,3 +29,12 @@ COMPLETED TODOs:
 [330cf73]ish, July 5, 2018 COMPLETED: port output file handling from dnaorg to ribotyper and use in ribosensor and ribotyper (epn-ofile.pm integration)
 [84b4969] subdividing multiple-hits into multiple categories
 [bd2bd32] July 18, 2018- modify DuplicatedRegion output message to include regions of sequence involved in the two duplicated regions
+--
+v0.30 (and slightly earlier) brings in:
+- add option to skip model span table creation
+- ribosensor: remove unnecessary output files by default
+- ribodbmaker: fix .pass.mdlspan.survtbl file so it includes sequences that FAIL only due to mdlspan, as well as all passing seqs
+- add model training alignments
+- to save disk space: if --keep not used, pipe cmsearch output to /dev/null, will have to update ribo_RunCmsearchOrCmalign{Wrapper,}() to deal with this, though
+- have all scripts that accept -p somehow collect and sum CPU time and report that so we know exactly how much CPU time was spent by all workers, instead of just by the main process.
+--
