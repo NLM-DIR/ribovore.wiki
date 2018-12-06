@@ -1,5 +1,5 @@
 Short-term:
-- 12.06.18: make following behavior optional: take as input an expected classification file (that either lists per sequence or just a single classification) and only fail seqs that are certainly not in that classification (e.g. if expected classification is bacterial but chloroplast model gets highest hit, but bacterial model is still a really good score, then pass the sequence).
+- 12.06.18: make following behavior optional: take as input an expected classification file (that either lists per sequence or just a single classification) and only fail seqs that are certainly not in that classification (e.g. if expected classification is bacterial but chloroplast model gets highest hit, but bacterial model is still a really good score, then pass the sequence). This may be difficult to implement since I only keep top two model scores, I'll need to know the expected classification while I'm parsing the tblout files.
 
 - rework models and modelinfo file: shouldn't need each individual model file, hopefully can put riboaligner model names into ribotyper model info file, so we only need 1 modelinfo file
 
