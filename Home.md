@@ -220,11 +220,12 @@ then go over and make a new release from ribovore's `develop` branch:
    $ cd ribovore
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.1 develop
-     # change version numbers to 0.1; also dates, copyrights
-     # version and date in .pl scripts (including those in miniscripts/), version and date in README.txt
+     # Change version numbers to 0.1; also dates, copyrights
+     # Update version and date in .pl scripts (including those in miniscripts/), version and date in README.txt
      # Update install*sh scripts with new version (ribovore, blastn?)
+     # Attempt an installation with install*sh scripts
      # Go through entire README.txt: rerun sample runs, update output
-     # update testfiles/test.ribotyper.long.out file and testfiles/test.ribotyper.short.out file.
+     # Update testfiles/test.ribotyper.long.out file and testfiles/test.ribotyper.short.out file, if nec
   $ git commit -a -m "Version number bumped to 0.1"
      # do and commit any other work needed to test/stabilize ribovore release.
 ```
@@ -300,10 +301,12 @@ release branch.
 ```bash 
    $ cd ribovore
    $ git checkout -b hotfix-0.04 master                 
-     # change version numbers to 0.04; also dates, copyrights
-     # version and date in .pl scripts (including non-ribo ones), version and date in README.txt
+     # Change version numbers to 0.1; also dates, copyrights
+     # Update version and date in .pl scripts (including those in miniscripts/), version and date in README.txt
+     # Update install*sh scripts with new version (ribovore, blastn?)
+     # Attempt an installation with install*sh scripts
      # Go through entire README.txt: rerun sample runs, update output
-     # update testfiles/test.ribotyper.long.out file and testfiles/test.ribotyper.short.out file
+     # Update testfiles/test.ribotyper.long.out file and testfiles/test.ribotyper.short.out file, if nec
    $ git commit -a -m "Version number bumped to 0.04"
 ```
 
