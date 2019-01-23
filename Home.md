@@ -1,21 +1,44 @@
 # **Installation instructions for users** 
 
-The file [install.sh](https://github.com/nawrockie/ribovore/blob/master/install.sh) is an executable shell script that will install ribovore and its dependencies and then output important instructions for updating your environment variables so you can run the ribovore scripts. 
+The file
+[install.sh](https://github.com/nawrockie/ribovore/blob/master/install.sh)
+is an executable shell script that will install ribovore and its
+dependencies and then output important instructions for updating your
+environment variables so you can run the ribovore scripts. 
 
-More detailed instructions can be found in ribovore's [README.txt](https://github.com/nawrockie/ribovore/blob/master/README.txt)
+More detailed instructions can be found in ribovore's
+[README.txt](https://github.com/nawrockie/ribovore/blob/master/README.txt)
+
 
 ---
 # **Instructions for developers**
 
-The instructions below are relevant only to developers who wish to develop ribovore or modify ribovore in some way. For users interested only in running ribovore, the 'Installation instructions for users' above.
+The instructions below are relevant only to developers who wish to
+develop ribovore or modify ribovore in some way. For users interested
+only in running ribovore, the 'Installation instructions for users'
+above.
 
 # **initial checkout**
 
 Ribovore depends on several perl modules (epn-options, epn-ofile, and
-epn-test) 
-and 
-other packages (rRNA_sensor and vecscreen_plus_taxonomy)
-all of which are also at github. To clone a Ribovore repository for
+epn-test) and other packages (rRNA_sensor and vecscreen_plus_taxonomy)
+all of which are also at github. It also depends on the Infernal
+software package (version 1.1.2) and blastn (version 2.8.1+). If you
+do not have Infernal installed, the
+[install.sh](https://github.com/nawrockie/ribovore/blob/master/install.sh)
+script will install it. Or you can download it
+[here](http://eddylab.org/infernal/).
+If you do not have blastn installed, the 
+[install-optional-blastn-linux.sh](https://github.com/nawrockie/ribovore/blob/master/install-optional-blastn-linux.sh)
+or 
+[install-optional-blastn-macosx.sh](https://github.com/nawrockie/ribovore/blob/master/install-optional-blastn-linux.sh)
+will install it, or you can download it [here](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.8.1/)
+
+blastn is only required for the ribosensor.pl and
+ribodbmaker.pl scripts. 
+
+For the ribovore code and its other dependencies, you can 
+clone a github repositories. To do that for 
 the first time, and get it set up:
 
 ```bash
@@ -29,25 +52,42 @@ the first time, and get it set up:
 
 and to set up your environment:
 
-Add the following lines to your .bashrc file, replacing PATH-TO-RIBOVORE-CLONE and PATH-TO-EPN-OPTIONS-CLONE to the directories created by the git clone commands above:
+Add the following lines to your .bashrc file, replacing
+PATH-TO-X-CLONE with the directories created by the above git clone
+commands (or to paths where you installed Infernal and blasnt) for
+package/module X:
+
 ```bash
 export RIBODIR="PATH-TO-RIBOVORE-CLONE"
-export EPNOPTDIR="PATH-TO-EPN-OPTIONS-CLONE"
-export EPNOFILEDIR="PATH-TO-EPN-OFILE-CLONE"
-export EPNTESTDIR="PATH-TO-EPN-TEST-CLONE"
-export PERL5LIB="$RIBODIR:$EPNOPTDIR:$EPNTESTDIR:$PERL5LIB"
+export RIBOINFERNALDIR="PATH-TO-DIRECTORY-WITH-INFERNAL-BINARIES>"
+export RIBOEASELDIR="PATH-TO-DIRECTORY-WITH-EASEL-MINIAPP-BINARIES>"
+export RIBOTIMEDIR="PATH-TO-TIME(usually:/usr/bin)>"
+export SENSORDIR="<PATH-TO-RRNA-SENSOR-CLONE>"
+export EPNOPTDIR="<PATH-TO-EPN-OPTIONS-CLONE>"
+export EPNOFILEDIR="<PATH-TO-EPN-OFILE-CLONE>"
+export EPNTESTDIR="<PATH-TO-EPN-TEST-CLONE>"
+export PERL5LIB="$RIBODIR:$EPNOPTDIR:$EPNOFILEDIR:$EPNTESTDIR:$PERL5LIB"
 export PATH="$RIBODIR:$PATH"
+export BLASTDB="$SENSORDIR:$BLASTDB"
 ```
 Or the following lines to your .cshrc file
 ```bash
 setenv RIBODIR "PATH-TO-RIBOVORE-CLONE"
-setenv EPNOPTDIR "PATH-TO-EPN-OPTIONS-CLONE"
-setenv EPNOFILEDIR "PATH-TO-EPN-OFILE-CLONE"
-setenv PERL5LIB "$RIBODIR":"$EPNOPTDIR":"$EPNTESTDIR":"$PERL5LIB"
+setenv RIBOINFERNALDIR "PATH-TO-DIRECTORY-WITH-INFERNAL-BINARIES>"
+setenv RIBOEASELDIR "PATH-TO-DIRECTORY-WITH-EASEL-MINIAPP-BINARIES>"
+setenv RIBOTIMEDIR "PATH-TO-TIME(usually:/usr/bin)>"
+setenv SENSORDIR "<PATH-TO-RRNA-SENSOR-CLONE>"
+setenv EPNOPTDIR "<PATH-TO-EPN-OPTIONS-CLONE>"
+setenv EPNOFILEDIR "<PATH-TO-EPN-OFILE-CLONE>"
+setenv EPNTESTDIR "<PATH-TO-EPN-TEST-CLONE>"
+setenv PERL5LIB "$RIBODIR":"$EPNOPTDIR":"$EPNOFILEDIR":"$EPNTESTDIR":"$PERL5LIB"
 setenv PATH "$RIBODIR":"$PATH"
+setenv BLASTDB "$SENSORDIR":"$BLASTDB"
 ```
 
-You're set up on the stable master branches for both packages. To do any development, you need to work on the `develop` branch(es), generally by creating and merging feature branches.
+You're set up on the stable master branches all the github-cloned
+packages. To do any development, you need to work on the `develop`
+branch(es), generally by creating and merging feature branches.
 
 To switch to develop branches:
 ```bash
@@ -58,6 +98,10 @@ To switch to develop branches:
    $ cd ../epn-ofile
    $ git checkout develop
    $ cd ../epn-test
+   $ git checkout develop
+   $ cd ../rRNA_sensor
+   $ git checkout develop
+   $ cd ../vecscreen_plus_taxonomy
    $ git checkout develop
 ```   
 
@@ -127,16 +171,25 @@ ________________________________________________________________
 ## **Making a release**
 
 To make a release, you're going to make a *release branch* of the
-code, and of the epn-options, epn-ofile and epn-test repos if you made changes there as well.
-You assign appropriate version numbers to each, test and
-stabilize. When everything is ready, you merge to `master` and tag
-that commit with the version number; then you also merge back to
-`develop`, and delete the release branch.
+code, and of the epn-options, epn-ofile, epn-test, rRNA_sensor and
+vecscreen_plus_taxonomy repos if you made changes there as well.  You
+assign appropriate version numbers to each, test and stabilize. When
+everything is ready, you merge to `master` and tag that commit with
+the version number; then you also merge back to `develop`, and delete
+the release branch.
 
 For example, here's the git flow for a ribovore release, depending on
-epn-options, epn-ofile and epn-test. Suppose ribovore is currently at 0.03, and epn-options, epn-ofile and epn-test are all currently at
-0.02. Suppose we decide this release will be ribovore 0.1, and it does not
-depend on any new features in epn-options, epn-ofile, or epn-test, so we can use the last stable epn-options, epn-ofile and epn-test releases as they are (this will be the head of the master epn-options, epn-ofile and epn-test git repos, which is what you should be using unless you made changes in any of those repos). To proceed we first go over to epn-options, epn-ofile and epn-test and just make tags: 
+epn-options, epn-ofile, epn-test, rRNA_sensor and
+vecscreen_plus_taxonomy. Suppose ribovore is currently at 0.03, and
+all of its dependencies (epn-options, epn-ofile, epn-test, rRNA_sensor
+and vecscreen_plus_taxonomy) are all currently at 0.02. Suppose we
+decide this release will be ribovore 0.1, and it does not depend on
+any new features in its dependencies, so we can use the last stable
+versions of those (this will be the head of the master epn-options,
+epn-ofile, epn-test, rRNA_sensor, vecscreen_plus_taxonomy git repos,
+which is what you should be using unless you made changes in any of
+those repos). To proceed we first go over to epn-options, epn-ofile
+epn-test, rRNA_sensor, and vecscreen_plus_taxonomy and just make tags:
 
 ```bash
    $ cd epn-options
@@ -151,6 +204,14 @@ depend on any new features in epn-options, epn-ofile, or epn-test, so we can use
    $ git checkout master
    $ git tag -a -m "Tags epn-test 0.02 for ribovore-0.1 release" ribovore-0.1
    $ git push origin ribovore-0.1
+   $ cd rRNA_sensor
+   $ git checkout master
+   $ git tag -a -m "Tags rRNA_sensor 0.02 for ribovore-0.1 release" ribovore-0.1
+   $ git push origin ribovore-0.1
+   $ cd vecscreen_plus_taxonomy
+   $ git checkout master
+   $ git tag -a -m "Tags vecscreen_plus_taxonomy 0.02 for ribovore-0.1 release" ribovore-0.1
+   $ git push origin ribovore-0.1
 ```
 
 then go over and make a new release from ribovore's `develop` branch:
@@ -160,9 +221,9 @@ then go over and make a new release from ribovore's `develop` branch:
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.1 develop
      # change version numbers to 0.1; also dates, copyrights
-     # version and date in .pl scripts (including those in miniscripts/), version and date in 00README.txt
-     # Go through entire 00README.txt: rerun sample runs, update output
-     # update testfiles/test.ribovore.long.out file and testfiles/test.ribovore.short.out file.
+     # version and date in .pl scripts (including those in miniscripts/), version and date in README.txt
+     # Go through entire README.txt: rerun sample runs, update output
+     # update testfiles/test.ribotyper.long.out file and testfiles/test.ribotyper.short.out file.
   $ git commit -a -m "Version number bumped to 0.1"
      # do and commit any other work needed to test/stabilize ribovore release.
 ```
@@ -182,7 +243,9 @@ When you're finished merge the ribovore release branch as follows:
    $ git push origin --delete release-0.1
 ```
 
-Alternatively, what if our new release depends on some new features in epn-options. In this case, we need to make a new epn-options 0.03 release:
+Alternatively, what if our new release depends on some new features in
+epn-options. In this case, we need to make a new epn-options 0.03
+release:
 
 ```bash
    $ cd epn-options
@@ -193,7 +256,8 @@ Alternatively, what if our new release depends on some new features in epn-optio
    $ git commit -a -m "Version number bumped to 0.03"
      # do and commit any other work needed to test/stabilize epn-options release
 ```
-then go over and make the ribovore release as explained above in the example that bundled stable epn-options 0.02.
+then go over and make the ribovore release as explained above in the
+example that bundled stable epn-options 0.02.
 
 When the release is ready we need to merge the epn-options release branch:
  
@@ -213,9 +277,14 @@ When the release is ready we need to merge the epn-options release branch:
    $ git push origin --delete release-0.03
 ```
 
-and finally, we do the same pattern on ribovore itself (see above 'When you're finished merge the ribovore release branch as follows')
+and finally, we do the same pattern on ribovore itself (see above
+'When you're finished merge the ribovore release branch as follows')
 
-Dependencies always have a tag for their own release (epn-options 0.02), and may have additional tags for packages that depend on them (ribovore 0.1 bundles epn-options 0.02? Then there's a ribovore-0.1 tag pointing to that epn-options commit object).
+Dependencies always have a tag for their own release (epn-options
+0.02), and may have additional tags for packages that depend on them
+(ribovore 0.1 bundles epn-options 0.02? Then there's a ribovore-0.1
+tag pointing to that epn-options commit object).
+
 ________________________________________________________________
 ## **Fixing bugs: "hotfix" branches**
 
@@ -231,9 +300,9 @@ release branch.
    $ cd ribovore
    $ git checkout -b hotfix-0.04 master                 
      # change version numbers to 0.04; also dates, copyrights
-     # version and date in .pl scripts (including non-ribo ones), version and date in 00README.txt
-     # Go through entire 00README.txt: rerun sample runs, update output
-     # update testfiles/test.ribovore.long.out file and testfiles/test.ribovore.short.out file
+     # version and date in .pl scripts (including non-ribo ones), version and date in README.txt
+     # Go through entire README.txt: rerun sample runs, update output
+     # update testfiles/test.ribotyper.long.out file and testfiles/test.ribotyper.short.out file
    $ git commit -a -m "Version number bumped to 0.04"
 ```
 
@@ -252,7 +321,7 @@ finishing procedure is just like a release:
     $ git branch -d hotfix-0.04
 ```
 
-And make a tag in epn-options, epn-ofile and epn-test:
+And make a tag in epn-options, epn-ofile, epn-test, rRNA_sensor, and vecscreen_plus_taxonomy:
 
 ```bash
    $ cd epn-options
@@ -267,14 +336,22 @@ And make a tag in epn-options, epn-ofile and epn-test:
    $ git checkout master
    $ git tag -a -m "Tags epn-test-0.02 for ribovore-0.04 release" ribovore-0.04
    $ git push origin ribovore-0.04
+   $ cd rRNA_sensor
+   $ git checkout master
+   $ git tag -a -m "Tags rRNA_sensor 0.02 for ribovore-0.04 release" ribovore-0.04
+   $ git push origin ribovore-0.04
+   $ cd vecscreen_plus_taxonomy
+   $ git checkout master
+   $ git tag -a -m "Tags vecscreen_plus_taxonomy 0.02 for ribovore-0.04 release" ribovore-0.04
+   $ git push origin ribovore-0.04
 ```
 
 ________________________________________________________________
 ________________________________________________________________
 ## **Summary of main principles**
 
-There are two long-lived Ribovore branches: `origin/master`, and `origin/develop`. All other branches
-have limited lifetimes.
+There are two long-lived Ribovore branches: `origin/master`, and
+`origin/develop`. All other branches have limited lifetimes.
 
 `master` is stable.  Every commit object on `master` is a tagged
 release, and vice versa.
