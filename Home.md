@@ -11,20 +11,25 @@ The instructions below are relevant only to developers who wish to develop ribov
 
 # **initial checkout**
 
-Ribovore depends on epn-options, epn-ofile, and epn-test also at github. To clone a Ribotyper repository for the first time, and get it set up:
+Ribovore depends on several perl modules (epn-options, epn-ofile, and
+epn-test) and other packages (rRNA_sensor and vecscreen_plus_taxonomy)
+all of which are also at github. To clone a Ribovore repository for
+the first time, and get it set up:
 
 ```bash
-   $ git clone https://github.com/nawrockie/ribotyper-v1.git
+   $ git clone https://github.com/nawrockie/ribovore.git
    $ git clone https://github.com/nawrockie/epn-options.git
    $ git clone https://github.com/nawrockie/epn-ofile.git
    $ git clone https://github.com/nawrockie/epn-test.git
+   $ git clone https://github.com/aaschaffer/rRNA_sensor.git
+   $ git clone https://github.com/aaschaffer/vecscreen_plus_taxonomy.git
 ```
 
 and to set up your environment:
 
-Add the following lines to your .bashrc file, replacing PATH-TO-RIBOTYPER-CLONE and PATH-TO-EPN-OPTIONS-CLONE to the directories created by the git clone commands above:
+Add the following lines to your .bashrc file, replacing PATH-TO-RIBOVORE-CLONE and PATH-TO-EPN-OPTIONS-CLONE to the directories created by the git clone commands above:
 ```bash
-export RIBODIR="PATH-TO-RIBOTYPER-CLONE"
+export RIBODIR="PATH-TO-RIBOVORE-CLONE"
 export EPNOPTDIR="PATH-TO-EPN-OPTIONS-CLONE"
 export EPNOFILEDIR="PATH-TO-EPN-OFILE-CLONE"
 export EPNTESTDIR="PATH-TO-EPN-TEST-CLONE"
@@ -33,7 +38,7 @@ export PATH="$RIBODIR:$PATH"
 ```
 Or the following lines to your .cshrc file
 ```bash
-setenv RIBODIR "PATH-TO-RIBOTYPER-CLONE"
+setenv RIBODIR "PATH-TO-RIBOVORE-CLONE"
 setenv EPNOPTDIR "PATH-TO-EPN-OPTIONS-CLONE"
 setenv EPNOFILEDIR "PATH-TO-EPN-OFILE-CLONE"
 setenv PERL5LIB "$RIBODIR":"$EPNOPTDIR":"$EPNTESTDIR":"$PERL5LIB"
@@ -44,7 +49,7 @@ You're set up on the stable master branches for both packages. To do any develop
 
 To switch to develop branches:
 ```bash
-   $ cd ribotyper-v1
+   $ cd ribovore
    $ git checkout develop
    $ cd ../epn-options
    $ git checkout develop
@@ -58,7 +63,7 @@ For information about our git workflow, read on.
 
 # **git workflow**
 
-Ribotyper uses the popular git workflow that's often just called
+Ribovore uses the popular git workflow that's often just called
 "git flow". Go read the [2010 blog post by Vincent
 Driessen](http://nvie.com/posts/a-successful-git-branching-model/)
 that describes it. But we use it with the difference that 
@@ -126,40 +131,40 @@ stabilize. When everything is ready, you merge to `master` and tag
 that commit with the version number; then you also merge back to
 `develop`, and delete the release branch.
 
-For example, here's the git flow for a ribotyper-v1 release, depending on
-epn-options, epn-ofile and epn-test. Suppose ribotyper is currently at 0.03, and epn-options, epn-ofile and epn-test are all currently at
-0.02. Suppose we decide this release will be ribotyper 0.1, and it does not
+For example, here's the git flow for a ribovore release, depending on
+epn-options, epn-ofile and epn-test. Suppose ribovore is currently at 0.03, and epn-options, epn-ofile and epn-test are all currently at
+0.02. Suppose we decide this release will be ribovore 0.1, and it does not
 depend on any new features in epn-options, epn-ofile, or epn-test, so we can use the last stable epn-options, epn-ofile and epn-test releases as they are (this will be the head of the master epn-options, epn-ofile and epn-test git repos, which is what you should be using unless you made changes in any of those repos). To proceed we first go over to epn-options, epn-ofile and epn-test and just make tags: 
 
 ```bash
    $ cd epn-options
    $ git checkout master
-   $ git tag -a -m "Tags epn-options 0.02 for ribotyper-0.1 release" ribotyper-0.1
-   $ git push origin ribotyper-0.1
+   $ git tag -a -m "Tags epn-options 0.02 for ribovore-0.1 release" ribovore-0.1
+   $ git push origin ribovore-0.1
    $ cd epn-ofile
    $ git checkout master
-   $ git tag -a -m "Tags epn-ofile 0.02 for ribotyper-0.1 release" ribotyper-0.1
-   $ git push origin ribotyper-0.1
+   $ git tag -a -m "Tags epn-ofile 0.02 for ribovore-0.1 release" ribovore-0.1
+   $ git push origin ribovore-0.1
    $ cd epn-test
    $ git checkout master
-   $ git tag -a -m "Tags epn-test 0.02 for ribotyper-0.1 release" ribotyper-0.1
-   $ git push origin ribotyper-0.1
+   $ git tag -a -m "Tags epn-test 0.02 for ribovore-0.1 release" ribovore-0.1
+   $ git push origin ribovore-0.1
 ```
 
-then go over and make a new release from ribotyper-v1's `develop` branch:
+then go over and make a new release from ribovore's `develop` branch:
 
 ```bash 
-   $ cd ribotyper-v1
+   $ cd ribovore
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.1 develop
      # change version numbers to 0.1; also dates, copyrights
      # version and date in .pl scripts (including those in miniscripts/), version and date in 00README.txt
      # Go through entire 00README.txt: rerun sample runs, update output
-     # update testfiles/test.ribotyper.long.out file and testfiles/test.ribotyper.short.out file.
+     # update testfiles/test.ribovore.long.out file and testfiles/test.ribovore.short.out file.
   $ git commit -a -m "Version number bumped to 0.1"
-     # do and commit any other work needed to test/stabilize ribotyper release.
+     # do and commit any other work needed to test/stabilize ribovore release.
 ```
-When you're finished merge the ribotyper release branch as follows:
+When you're finished merge the ribovore release branch as follows:
 
 ```bash 
    $ git checkout master
@@ -186,7 +191,7 @@ Alternatively, what if our new release depends on some new features in epn-optio
    $ git commit -a -m "Version number bumped to 0.03"
      # do and commit any other work needed to test/stabilize epn-options release
 ```
-then go over and make the ribotyper release as explained above in the example that bundled stable epn-options 0.02.
+then go over and make the ribovore release as explained above in the example that bundled stable epn-options 0.02.
 
 When the release is ready we need to merge the epn-options release branch:
  
@@ -196,8 +201,8 @@ When the release is ready we need to merge the epn-options release branch:
    $ git merge --no-ff -m "Merges release-0.03 branch into master" release-0.03
    $ git tag -a -m "Tags epn-options 0.03 release"
    $ git push origin 0.03
-   $ git tag -a -m "Tags epn-options 0.03 for ribotyper-0.1 release" ribotyper-0.1  # This records that ribotyper-0.1 depends on epn-options 0.03
-   $ git push origin ribotyper-0.1
+   $ git tag -a -m "Tags epn-options 0.03 for ribovore-0.1 release" ribovore-0.1  # This records that ribovore-0.1 depends on epn-options 0.03
+   $ git push origin ribovore-0.1
        # Now merge release branch back to develop...
    $ git checkout develop
    $ git merge --no-ff -m "Merges release-0.03 branch into develop" release-0.03
@@ -206,27 +211,27 @@ When the release is ready we need to merge the epn-options release branch:
    $ git push origin --delete release-0.03
 ```
 
-and finally, we do the same pattern on ribotyper itself (see above 'When you're finished merge the ribotyper release branch as follows')
+and finally, we do the same pattern on ribovore itself (see above 'When you're finished merge the ribovore release branch as follows')
 
-Dependencies always have a tag for their own release (epn-options 0.02), and may have additional tags for packages that depend on them (ribotyper 0.1 bundles epn-options 0.02? Then there's a ribotyper-0.1 tag pointing to that epn-options commit object).
+Dependencies always have a tag for their own release (epn-options 0.02), and may have additional tags for packages that depend on them (ribovore 0.1 bundles epn-options 0.02? Then there's a ribovore-0.1 tag pointing to that epn-options commit object).
 ________________________________________________________________
 ## **Fixing bugs: "hotfix" branches**
 
 If you need to fix a critical bug and make a new release immediately,
 you create a `hotfix` release with an updated version number, and the
 hotfix release is named accordingly: for example, if we screwed up
-ribotyper 0.03, `hotfix-0.04` is the updated 0.04 release.
+ribovore 0.03, `hotfix-0.04` is the updated 0.04 release.
 
 A hotfix branch comes off `master`, but otherwise is much like a
 release branch.
 
 ```bash 
-   $ cd ribotyper-v1
+   $ cd ribovore
    $ git checkout -b hotfix-0.04 master                 
      # change version numbers to 0.04; also dates, copyrights
      # version and date in .pl scripts (including non-ribo ones), version and date in 00README.txt
      # Go through entire 00README.txt: rerun sample runs, update output
-     # update testfiles/test.ribotyper.long.out file and testfiles/test.ribotyper.short.out file
+     # update testfiles/test.ribovore.long.out file and testfiles/test.ribovore.short.out file
    $ git commit -a -m "Version number bumped to 0.04"
 ```
 
@@ -250,23 +255,23 @@ And make a tag in epn-options, epn-ofile and epn-test:
 ```bash
    $ cd epn-options
    $ git checkout master
-   $ git tag -a -m "Tags epn-options-0.02 for ribotyper-0.04 release" ribotyper-0.04
-   $ git push origin ribotyper-0.04
+   $ git tag -a -m "Tags epn-options-0.02 for ribovore-0.04 release" ribovore-0.04
+   $ git push origin ribovore-0.04
    $ cd epn-ofile
    $ git checkout master
-   $ git tag -a -m "Tags epn-ofile-0.02 for ribotyper-0.04 release" ribotyper-0.04
-   $ git push origin ribotyper-0.04
+   $ git tag -a -m "Tags epn-ofile-0.02 for ribovore-0.04 release" ribovore-0.04
+   $ git push origin ribovore-0.04
    $ cd epn-test
    $ git checkout master
-   $ git tag -a -m "Tags epn-test-0.02 for ribotyper-0.04 release" ribotyper-0.04
-   $ git push origin ribotyper-0.04
+   $ git tag -a -m "Tags epn-test-0.02 for ribovore-0.04 release" ribovore-0.04
+   $ git push origin ribovore-0.04
 ```
 
 ________________________________________________________________
 ________________________________________________________________
 ## **Summary of main principles**
 
-There are two long-lived Ribotyper branches: `origin/master`, and `origin/develop`. All other branches
+There are two long-lived Ribovore branches: `origin/master`, and `origin/develop`. All other branches
 have limited lifetimes.
 
 `master` is stable.  Every commit object on `master` is a tagged
@@ -274,7 +279,7 @@ release, and vice versa.
 
 `develop` is for ongoing development destined to be in the next
 release. `develop` should be in a _close-to-release_ state. Another
-package (e.g. ribotyper) may need to create a release of a downstream
+package (e.g. ribovore) may need to create a release of a downstream
 dependency (e.g. epn-options) at short notice. Therefore, commit objects on
 `develop` are either small features in a single commit, or a merge of
 a finished feature branch.
