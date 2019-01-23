@@ -1,3 +1,13 @@
+# **Installation instructions for users** 
+
+The file [install.sh](https://github.com/nawrockie/ribovore/blob/master/install.sh) is an executable shell script that will install ribovore and its dependencies. 
+
+More detailed instructions can be found in ribovore's [README.txt](https://github.com/nawrockie/ribovore/blob/master/README.txt)
+
+# **Instructions for developers**
+
+These instructions are relevant only to developers who wish to develop ribovore or modify ribovore in some way. For users interested only in running ribovore, the 'Installation instructions for users' above.
+
 # **initial checkout**
 
 Ribotyper depends on epn-options, epn-ofile, and epn-test also at github. To clone a Ribotyper repository for the first time, and get it set up:
