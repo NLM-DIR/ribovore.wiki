@@ -12,7 +12,9 @@ The instructions below are relevant only to developers who wish to develop ribov
 # **initial checkout**
 
 Ribovore depends on several perl modules (epn-options, epn-ofile, and
-epn-test) and other packages (rRNA_sensor and vecscreen_plus_taxonomy)
+epn-test) 
+and 
+other packages (rRNA_sensor and vecscreen_plus_taxonomy)
 all of which are also at github. To clone a Ribovore repository for
 the first time, and get it set up:
 
