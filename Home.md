@@ -4,9 +4,10 @@ The file [install.sh](https://github.com/nawrockie/ribovore/blob/master/install.
 
 More detailed instructions can be found in ribovore's [README.txt](https://github.com/nawrockie/ribovore/blob/master/README.txt)
 
+---
 # **Instructions for developers**
 
-These instructions are relevant only to developers who wish to develop ribovore or modify ribovore in some way. For users interested only in running ribovore, the 'Installation instructions for users' above.
+The instructions below are relevant only to developers who wish to develop ribovore or modify ribovore in some way. For users interested only in running ribovore, the 'Installation instructions for users' above.
 
 # **initial checkout**
 
