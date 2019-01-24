@@ -15,7 +15,7 @@ More detailed instructions can be found in ribovore's
 
 The instructions below are relevant only to developers who wish to
 develop ribovore or modify ribovore in some way. For users interested
-only in running ribovore, the 'Installation instructions for users'
+only in running ribovore, see the 'Installation instructions for users'
 above.
 
 # **initial checkout**
