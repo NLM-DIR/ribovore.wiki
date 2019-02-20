@@ -390,10 +390,12 @@ the current release. A hotfix branch:
 ---
 # **Release checklist**
   * Update the taxonomy tree file:
-    - cd /panfs/pan1/dnaorg/rrna/git-ncbi-rrna-project/taxonomy-files
-    - update-for-ribodbmaker.sh
-  * cp ncbi-taxonomy-tree.ribodbmaker.txt RIBODIR/taxonomy/
-  * git add RIBODIR/taxonomy/ncbi-taxonomy-tree.ribodbmaker.txt
+  ```bash
+    $ cd /panfs/pan1/dnaorg/rrna/git-ncbi-rrna-project/taxonomy-files
+    $ update-for-ribodbmaker.sh
+    $ cp ncbi-taxonomy-tree.ribodbmaker.txt RIBODIR/taxonomy/
+    $ git add RIBODIR/taxonomy/ncbi-taxonomy-tree.ribodbmaker.txt
+  ```
   * Change version numbers to 0.1; also dates, copyrights
   * Update version and date in .pl scripts (including those in
     miniscripts/), version and date in README.txt
