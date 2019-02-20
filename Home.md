@@ -400,6 +400,8 @@ the current release. A hotfix branch:
   * Update install*sh scripts with new version (ribovore, blastn?)
   * Update version (search for all occurrences) in README.txt and 
     README-ncbi-internal.txt
+  * Update $RIBODIR to git repo dir of release branch and run 
+    $RIBODIR/testfiles/do-all-tests.sh
   * OPTIONAL: Go through entire README.txt: rerun sample runs, update 
     output in README.txt and also check via diff output files in 
     testfiles/.
