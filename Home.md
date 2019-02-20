@@ -420,6 +420,8 @@ the current release. A hotfix branch:
    $ mkdir ribovore-install
      # if blast version has not changed:
    $ mv old-ribovore-install/ncbi-blast-2.8.1+ ribovore-install
+     # if vecscreen_plus_taxonomy has not changed:
+   $ mv old-ribovore-install/vecscreen_plus_taxonomy ribovore-install
    $ cd ribovore-install
    $ curl -L -O github.com/nawrockie/ribovore/raw/master/install.sh
    $ sh install.sh
