@@ -411,3 +411,17 @@ the current release. A hotfix branch:
 
 ---
 # **Post-release update of NCBI ribovore installation**
+
+```bash
+   $ cd /panfs/pan1/dnaorg/ssudetection/code
+   $ mv ribovore old-ribovore
+   $ mkdir ribovore
+     # if blast version has not changed:
+   $ mv old-ribovore/ncbi-blast-2.8.1+ ribovore
+   $ cd ribovore
+   $ curl -L -O github.com/nawrockie/ribovore/raw/master/install.sh
+   $ sh install.sh
+     # remove infernal-1.1.2 and bin/ (infernal installation was not necessary)
+   $ rm -rf bin
+   $ rm -rf infernal-1.1.2
+```
