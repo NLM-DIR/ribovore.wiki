@@ -239,9 +239,6 @@ When you're finished merge the ribovore release branch as follows:
    $ git branch -d release-0.1
    $ git push origin --delete release-0.1
 ```
-
-
-
 Alternatively, what if our new release depends on some new features in
 epn-options. In this case, we need to make a new epn-options 0.03
 release:
@@ -411,3 +408,5 @@ the current release. A hotfix branch:
     branch the tag for the release you are about to do does not yet
     exist (but the tags for the dependencies should).
 
+---
+# **Post-release update of NCBI ribovore installation**
