@@ -414,17 +414,17 @@ the current release. A hotfix branch:
 
 ```bash
    $ cd /panfs/pan1/dnaorg/ssudetection/code
-   $ mv ribovore old-ribovore
-   $ mkdir ribovore
+   $ mv ribovore-install old-ribovore-install
+   $ mkdir ribovore-install
      # if blast version has not changed:
-   $ mv old-ribovore/ncbi-blast-2.8.1+ ribovore
-   $ cd ribovore
+   $ mv old-ribovore-install/ncbi-blast-2.8.1+ ribovore-install
+   $ cd ribovore-install
    $ curl -L -O github.com/nawrockie/ribovore/raw/master/install.sh
    $ sh install.sh
-     # remove infernal-1.1.2 and bin/ (infernal installation was not necessary)
+     # remove infernal-1.1.2 and directories installed by it (infernal installation was not necessary)
    $ rm -rf bin; rm -rf lib; rm -rf share; rm -rf include
-   $ rm -rf infernal-1.1.2
-   $ rm -rf infernal-1.1.2.tar.gz
+   $ rm -rf infernal-1.1.2; rm infernal-1.1.2.tar.gz
    # OPTIONALLY:
-   $ rm -rf ../old-ribovore
+   $ rm -rf ../old-ribovore-install
 ```
+Then email Ilene, Rich, Anji, Barbara, and Alejandro (at least).
