@@ -391,7 +391,7 @@ the current release. A hotfix branch:
   Optional steps only necessary for releases with significant changes
   since last release. 
 
-  * Update the taxonomy tree file:
+  * OPTIONAL: Update the taxonomy tree file:
   ```bash
     $ cd /panfs/pan1/dnaorg/rrna/git-ncbi-rrna-project/taxonomy-files
     $ update-for-ribodbmaker.sh
@@ -406,7 +406,7 @@ the current release. A hotfix branch:
   * OPTIONAL: Go through entire README.txt: rerun sample runs, update 
     output in README.txt and also check via diff output files in 
     testfiles/.
-  * Attempt an installation with install.sh but you will have
+  * OPTIONAL: Attempt an installation with install.sh but you will have
     to manually modify the install.sh scripts to get the previous tag,
     or clone the current dir for ribovore and checkout the release
     branch the tag for the release you are about to do does not yet
