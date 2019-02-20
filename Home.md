@@ -422,6 +422,7 @@ the current release. A hotfix branch:
    $ curl -L -O github.com/nawrockie/ribovore/raw/master/install.sh
    $ sh install.sh
      # remove infernal-1.1.2 and bin/ (infernal installation was not necessary)
-   $ rm -rf bin
+   $ rm -rf bin; rm -rf lib; rm -rf share; rm -rf include
    $ rm -rf infernal-1.1.2
+   $ rm -rf infernal-1.1.2.tar.gz
 ```
