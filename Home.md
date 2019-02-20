@@ -221,8 +221,8 @@ then go over and make a new release from ribovore's `develop` branch:
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.1 develop
      # follow the 'Release checklist' at the bottom of this page
-   $ git commit -a -m "Version number bumped to 0.1"
      # do and commit any other work needed to test/stabilize ribovore release.
+   $ git commit -a -m "Version number bumped to 0.1"
 ```
 When you're finished merge the ribovore release branch as follows:
 
@@ -250,8 +250,7 @@ release:
    $ cd epn-options
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.03 develop
-     # follow the 'Release checklist' at the bottom of this page
-     # epn-options.pm. Update date in README.
+     # Update version in epn-options.pm. Update date in README.
    $ git commit -a -m "Version number bumped to 0.03"
      # do and commit any other work needed to test/stabilize epn-options release
 ```
