@@ -425,4 +425,6 @@ the current release. A hotfix branch:
    $ rm -rf bin; rm -rf lib; rm -rf share; rm -rf include
    $ rm -rf infernal-1.1.2
    $ rm -rf infernal-1.1.2.tar.gz
+   # OPTIONALLY:
+   $ rm -rf ../old-ribovore
 ```
