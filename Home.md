@@ -389,6 +389,9 @@ the current release. A hotfix branch:
 
 ---
 # **Release checklist**
+  Optional steps only necessary for releases with significant changes
+  since last release. 
+
   * Update the taxonomy tree file:
   ```bash
     $ cd /panfs/pan1/dnaorg/rrna/git-ncbi-rrna-project/taxonomy-files
@@ -400,12 +403,12 @@ the current release. A hotfix branch:
   * Update version and date in .pl scripts (including those in
     miniscripts/), version and date in README.txt
   * Update install*sh scripts with new version (ribovore, blastn?)
-  * Go through entire README.txt: rerun sample runs, update output
-  * Update testfiles/test.ribotyper.long.out file and
-    testfiles/test.ribotyper.short.out file, if nec.
-  * Attempt an installation with install*sh scripts but you will 
-    have to manually modify the install*sh scripts to get the 
-    previous tag, or clone the current dir for ribovore since
-    the tag for the release you are about to do does not yet 
+  * OPTIONAL: Go through entire README.txt: rerun sample runs, update 
+    output in README.txt and also check via diff output files in 
+    testfiles/.
+  * Attempt an installation with install*sh scripts but you will have
+    to manually modify the install*sh scripts to get the previous tag,
+    or clone the current dir for ribovore and checkout the release
+    branch the tag for the release you are about to do does not yet
     exist (but the tags for the dependencies should).
 
