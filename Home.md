@@ -398,10 +398,11 @@ the current release. A hotfix branch:
     $ cp ncbi-taxonomy-tree.ribodbmaker.txt RIBODIR/taxonomy/
     $ git add RIBODIR/taxonomy/ncbi-taxonomy-tree.ribodbmaker.txt
   ```
-  * Change version numbers to 0.1; also dates, copyrights
   * Update version and date in .pl scripts (including those in
     miniscripts/), version and date in README.txt
   * Update install*sh scripts with new version (ribovore, blastn?)
+  * Update version (search for all occurrences) in README.txt and 
+    README-ncbi-internal.txt
   * OPTIONAL: Go through entire README.txt: rerun sample runs, update 
     output in README.txt and also check via diff output files in 
     testfiles/.
