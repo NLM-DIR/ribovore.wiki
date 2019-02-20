@@ -220,13 +220,8 @@ then go over and make a new release from ribovore's `develop` branch:
    $ cd ribovore
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.1 develop
-     # Change version numbers to 0.1; also dates, copyrights
-     # Update version and date in .pl scripts (including those in miniscripts/), version and date in README.txt
-     # Update install*sh scripts with new version (ribovore, blastn?)
-     # Attempt an installation with install*sh scripts
-     # Go through entire README.txt: rerun sample runs, update output
-     # Update testfiles/test.ribotyper.long.out file and testfiles/test.ribotyper.short.out file, if nec
-  $ git commit -a -m "Version number bumped to 0.1"
+     # follow the 'Release checklist' at the bottom of this page
+   $ git commit -a -m "Version number bumped to 0.1"
      # do and commit any other work needed to test/stabilize ribovore release.
 ```
 When you're finished merge the ribovore release branch as follows:
@@ -245,6 +240,8 @@ When you're finished merge the ribovore release branch as follows:
    $ git push origin --delete release-0.1
 ```
 
+
+
 Alternatively, what if our new release depends on some new features in
 epn-options. In this case, we need to make a new epn-options 0.03
 release:
@@ -253,7 +250,7 @@ release:
    $ cd epn-options
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.03 develop
-     # change version number to 0.03 at one place at top of each README and 
+     # follow the 'Release checklist' at the bottom of this page
      # epn-options.pm. Update date in README.
    $ git commit -a -m "Version number bumped to 0.03"
      # do and commit any other work needed to test/stabilize epn-options release
@@ -301,12 +298,7 @@ release branch.
 ```bash 
    $ cd ribovore
    $ git checkout -b hotfix-0.04 master                 
-     # Change version numbers to 0.1; also dates, copyrights
-     # Update version and date in .pl scripts (including those in miniscripts/), version and date in README.txt
-     # Update install*sh scripts with new version (ribovore, blastn?)
-     # Attempt an installation with install*sh scripts
-     # Go through entire README.txt: rerun sample runs, update output
-     # Update testfiles/test.ribotyper.long.out file and testfiles/test.ribotyper.short.out file, if nec
+     # follow the 'Release checklist' at the bottom of this page
    $ git commit -a -m "Version number bumped to 0.04"
 ```
 
@@ -395,4 +387,23 @@ the current release. A hotfix branch:
  * is then merged back to `develop` too
  * is deleted once merged
 
+---
+# **Release checklist**
+     * Update the taxonomy tree file:
+       - cd /panfs/pan1/dnaorg/rrna/git-ncbi-rrna-project/taxonomy-files
+       - update-for-ribodbmaker.sh
+     * cp ncbi-taxonomy-tree.ribodbmaker.txt RIBODIR/taxonomy/
+     * git add RIBODIR/taxonomy/ncbi-taxonomy-tree.ribodbmaker.txt
+     * Change version numbers to 0.1; also dates, copyrights
+     * Update version and date in .pl scripts (including those in
+       miniscripts/), version and date in README.txt
+     * Update install*sh scripts with new version (ribovore, blastn?)
+       Go through entire README.txt: rerun sample runs, update output
+     * Update testfiles/test.ribotyper.long.out file and
+       testfiles/test.ribotyper.short.out file, if nec.
+     * Attempt an installation with install*sh scripts but you will 
+       have to manually modify the install*sh scripts to get the 
+       previous tag, or clone the current dir for ribovore since
+       the tag for the release you are about to do does not yet 
+       exist (but the tags for the dependencies should).
 
