@@ -1,0 +1,1 @@
+* Fix instructions in README-ncbi-internal.txt for updating taxonomy file 'mv' command should be 'cd'.
