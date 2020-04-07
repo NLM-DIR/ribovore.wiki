@@ -229,7 +229,7 @@ When you're finished merge the ribovore release branch as follows:
 ```bash 
    $ git checkout master
    $ git merge --no-ff -m "Merges release-0.1 branch into master" release-0.1
-   $ git tag -a -m "Tags 0.1 release" 0.1
+   $ git tag -a -m "Tags 0.1 release" ribovore-0.1
    $ git push
    $ git push origin 0.1
       # Now merge release branch back to develop...
@@ -260,8 +260,8 @@ When the release is ready we need to merge the epn-options release branch:
    $ cd epn-options
    $ git checkout master
    $ git merge --no-ff -m "Merges release-0.03 branch into master" release-0.03
-   $ git tag -a -m "Tags epn-options 0.03 release"
-   $ git push origin 0.03
+   $ git tag -a -m "Tags epn-options 0.03 release" epn-options-0.03
+   $ git push origin epn-options-0.03
    $ git tag -a -m "Tags epn-options 0.03 for ribovore-0.1 release" ribovore-0.1  # This records that ribovore-0.1 depends on epn-options 0.03
    $ git push origin ribovore-0.1
        # Now merge release branch back to develop...
@@ -305,7 +305,7 @@ finishing procedure is just like a release:
     $ git checkout master              
     $ git merge --no-ff -m "Merges hotfix-0.04 branch into master" hotfix-0.04
     $ git push
-    $ git tag -a -m "Tags 0.04 release" 0.04
+    $ git tag -a -m "Tags 0.04 release" ribovore-0.04
     $ git push origin 0.04
     $ git checkout develop              
     $ git merge --no-ff -m "Merges hotfix-0.04 branch into develop" hotfix-0.04
