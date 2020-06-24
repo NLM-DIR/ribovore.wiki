@@ -417,7 +417,7 @@ the current release. A hotfix branch:
 # **Post-release update of NCBI ribovore installation**
 
 ```bash
-   $ cd /panfs/pan1/dnaorg/ssudetection/code
+   $ cd $DOD/ssudetection/code
    $ mv ribovore-install old-ribovore-install
    $ mkdir ribovore-install
      # if blast version has not changed:
