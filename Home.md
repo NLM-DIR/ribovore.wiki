@@ -232,7 +232,7 @@ When you're finished merge the ribovore release branch as follows:
    $ git merge --no-ff -m "Merges release-0.1 branch into master" release-0.1
    $ git tag -a -m "Tags 0.1 release" ribovore-0.1
    $ git push
-   $ git push origin 0.1
+   $ git push origin ribovore-0.1
       # Now merge release branch back to develop...
    $ git checkout develop
    $ git merge --no-ff -m "Merges release-0.1 branch into develop" release-0.1
