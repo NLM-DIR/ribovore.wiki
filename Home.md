@@ -198,6 +198,7 @@ epn-test, rRNA_sensor, and vecscreen_plus_taxonomy and just make tags:
    $ git push origin ribovore-0.1
    $ cd epn-ofile
    $ git checkout master
+ #NOTE: as of ribovore 0.40, we use an old version of epn-ofile (0.07) for ribovore
    $ git tag -a -m "Tags epn-ofile 0.02 for ribovore-0.1 release" ribovore-0.1
    $ git push origin ribovore-0.1
    $ cd epn-test
@@ -321,6 +322,7 @@ And make a tag in epn-options, epn-ofile, epn-test, rRNA_sensor, and vecscreen_p
    $ git tag -a -m "Tags epn-options-0.02 for ribovore-0.04 release" ribovore-0.04
    $ git push origin ribovore-0.04
    $ cd epn-ofile
+#NOTE: as of ribovore 0.40, we use an old version of epn-ofile (0.07) for ribovore
    $ git checkout master
    $ git tag -a -m "Tags epn-ofile-0.02 for ribovore-0.04 release" ribovore-0.04
    $ git push origin ribovore-0.04
