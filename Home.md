@@ -436,7 +436,7 @@ the current release. A hotfix branch:
  * is deleted once merged
 
 ---
-# **Release checklist** <a name=checklist"> </a>
+# **Release checklist** <a name="checklist"> </a>
   Optional steps only necessary for releases with significant changes
   since last release. 
 
