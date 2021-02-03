@@ -1,56 +1,122 @@
-# **Installation instructions for users** 
+* [Installation instructions for users](#install-user)
+* [Installation instructions for developers](#install-dev)
+  * [steps for initial checkout](#checkout)
+  * [steps for building](#build)
+  * [steps for setting your environment variables](#environment)
+* [git workflow](#git-workflow)
+  * [Normal development](#git-normal)
+    * [Small features: single commits can be made to `develop`](#git-small)
+    * [Big features: keeping up to date with `develop`](#git-big)
+  * [Making a release](#git-release)
+    * [Release process *without* new features in dependencies](#git-release-nodependencies)
+    * [Release process *with* new features in dependencies](#git-release-yesdependencies)
+  * [Fixing bugs: "hotfix" branches](#git-hotfix)
+  * [Summary of main principles](#git-summary)
+
+# **Installation instructions for users** <a name="install-user"> </a>
 
 The file
-[install.sh](https://github.com/nawrockie/ribovore/blob/master/install.sh)
-is an executable shell script that will install ribovore and its
+[install.sh](https://github.com/ncbi/ribovore/blob/master/install.sh)
+is an executable shell script that will install Ribovore and its
 dependencies and then output important instructions for updating your
-environment variables so you can run the ribovore scripts. 
+environment variables so you can run the Ribovore scripts. 
 
-More detailed instructions can be found in ribovore's
-[README.txt](https://github.com/nawrockie/ribovore/blob/master/README.txt)
-
+More detailed instructions can be found in Ribovore's
+[install.md](https://github.com/ncbi/ribovore/blob/master/documentation/install.md)
 
 ---
-# **Instructions for developers**
+# **Installation instructions for developers** <a name="install-dev"> </a>
 
 The instructions below are relevant only to developers who wish to
-develop ribovore or modify ribovore in some way. For users interested
-only in running ribovore, see the 'Installation instructions for users'
-above.
+develop Ribovore or modify Ribovore in some way. For users interested
+running Ribovore, see the [Installation instructions for users](#install-user) above.
+The developer installation is broken down into three steps:
+* [initial checkout](#checkout)
+* [building](#build)
+* [setting environment variables](#environment)
 
-# **initial checkout**
+## **steps for initial checkout** <a name="checkout"> </a>
 
-Ribovore depends on several perl modules (epn-options, epn-ofile, and
-epn-test) and other packages (rRNA_sensor and vecscreen_plus_taxonomy)
-all of which are also at github. It also depends on the Infernal
-software package (version 1.1.2) and blastn (version 2.8.1+). If you
-do not have Infernal installed, the
-[install.sh](https://github.com/nawrockie/ribovore/blob/master/install.sh)
-script will install it. Or you can download it
-[here](http://eddylab.org/infernal/).
-If you do not have blastn installed, the 
-[install-optional-blastn-linux.sh](https://github.com/nawrockie/ribovore/blob/master/install-optional-blastn-linux.sh)
-or 
-[install-optional-blastn-macosx.sh](https://github.com/nawrockie/ribovore/blob/master/install-optional-blastn-linux.sh)
-will install it, or you can download it [here](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.8.1/)
+Ribovore depends on several other repositiores at github:
 
-blastn is only required for the ribosensor.pl and
-ribodbmaker.pl scripts. 
+* [sequip](https://github.com/nawrockie/sequip)
+* [rRNA_sensor](https://github.com/aaschaffer/rRNA_sensor)
+* [vecscreen_plus_taxonomy](https://github.com/aaschaffer/vecscreen_plus_taxonomy)
+* [infernal](https://github.com/EddyRivasLab/infernal)
 
-For the ribovore code and its other dependencies, you can 
-clone a github repositories. To do that for 
-the first time, and get it set up:
+Further, Infernal also depends on [hmmer](https://github.com/EddyRivasLab/hmmer) and [easel](https://github.com/EddyRivasLab/easel).
 
+Ribovore also requires NCBI BLAST version 2.11.0+.
+
+*Importantly* vecscreen_plus_taxonomy will only run on Linux (it will not run on Mac/OSX).
+But it is only required for ribodbmaker, so you can still develop/run the other Ribovore
+scripts if you skip steps related to vecscreen_plus_taxonomy below.
+
+To clone a Ribovore repository for the first time, and get it set up *for
+development* follow the steps below. 
+
+First, move into a directory that you want to keep all the code
+in. Below, you will define the $RIBOINSTALLDIR environment variable to this
+directory. That directory is referred to as !PATH-TO-RIBO-INSTALL-DIR! below:
 ```bash
-   $ git clone https://github.com/nawrockie/ribovore.git
-   $ git clone https://github.com/nawrockie/epn-options.git
-   $ git clone https://github.com/nawrockie/epn-ofile.git
-   $ git clone https://github.com/nawrockie/epn-test.git
+   $ cd !PATH-TO-RIBO-INSTALL-DIR!
+   $ git clone https://github.com/ncbi/ribovore.git
+   $ git clone https://github.com/nawrockie/sequip.git
    $ git clone https://github.com/aaschaffer/rRNA_sensor.git
    $ git clone https://github.com/aaschaffer/vecscreen_plus_taxonomy.git
+   $ git clone https://github.com/EddyRivasLab/infernal.git infernal
+   $ cd infernal
+   $ git clone https://github.com/EddyRivasLab/hmmer
+   $ git clone https://github.com/EddyRivasLab/easel
+```
+This will set you up on the `master` branches for all packages. 
+
+To do development, you'll want to now checkout the `develop` branches
+in all of the git repos you just cloned using the commands listed below. Or alternatively you
+can skip this step to build the stable master branches.
+```bash
+   $ cd !PATH-TO-RIBO-INSTALL-DIR!
+   $ (cd ribovore; git checkout develop;)
+   $ (cd sequip; git checkout develop;)
+   $ (cd rRNA_sensor; git checkout develop;)
+   $ (cd vecscreen_plus_taxonomy; git checkout develop;)
+   $ (cd infernal; git checkout develop;)
+   $ (cd infernal/easel; git checkout develop;)
+   $ (cd infernal/hmmer; git checkout develop;)
 ```
 
-and to set up your environment:
+You'll also want to download the BLAST-2.11.0+ distribution with
+pre-compiled binaries either for Linux:
+```bash
+   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.11.0/ncbi-blast-2.11.0+-x64-linux.tar.gz
+``` 
+or for Mac/OSX:
+```bash
+   $ curl -k -L -o blast.tar.gz https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.11.0/ncbi-blast-2.11.0+-x64-macosx.tar.gz
+```
+
+And then unpack it:
+```bash
+   $ tar xfz blast.tar.gz
+   $ rm blast.tar.gz
+   $ mv ncbi-blast-2.11.0+ ncbi-blast
+```
+
+## **steps for building** <a name="build"> </a>
+
+To build infernal:
+```bash
+   $ cd !PATH-TO-RIBO-INSTALL-DIR!
+   $ cd infernal
+   $ autoconf
+   $ sh ./configure; 
+   $ make
+   $ make check
+```
+
+## **steps for setting your environment variables** <a name="environment"> </a>
+
+To set up your environment, if you use bash shell, add the following to your ~/.bashrc file:
 
 Add the following lines to your .bashrc file, replacing
 PATH-TO-X-CLONE with the directories created by the above git clone
@@ -58,53 +124,46 @@ commands (or to paths where you installed Infernal and blasnt) for
 package/module X:
 
 ```bash
-export RIBODIR="PATH-TO-RIBOVORE-CLONE"
-export RIBOINFERNALDIR="PATH-TO-DIRECTORY-WITH-INFERNAL-BINARIES>"
-export RIBOEASELDIR="PATH-TO-DIRECTORY-WITH-EASEL-MINIAPP-BINARIES>"
-export RIBOTIMEDIR="PATH-TO-TIME(usually:/usr/bin)>"
-export SENSORDIR="<PATH-TO-RRNA-SENSOR-CLONE>"
-export EPNOPTDIR="<PATH-TO-EPN-OPTIONS-CLONE>"
-export EPNOFILEDIR="<PATH-TO-EPN-OFILE-CLONE>"
-export EPNTESTDIR="<PATH-TO-EPN-TEST-CLONE>"
-export PERL5LIB="$RIBODIR:$EPNOPTDIR:$EPNOFILEDIR:$EPNTESTDIR:$PERL5LIB"
-export PATH="$RIBODIR:$PATH"
-export BLASTDB="$SENSORDIR:$BLASTDB"
-```
-Or the following lines to your .cshrc file
-```bash
-setenv RIBODIR "PATH-TO-RIBOVORE-CLONE"
-setenv RIBOINFERNALDIR "PATH-TO-DIRECTORY-WITH-INFERNAL-BINARIES>"
-setenv RIBOEASELDIR "PATH-TO-DIRECTORY-WITH-EASEL-MINIAPP-BINARIES>"
-setenv RIBOTIMEDIR "PATH-TO-TIME(usually:/usr/bin)>"
-setenv SENSORDIR "<PATH-TO-RRNA-SENSOR-CLONE>"
-setenv EPNOPTDIR "<PATH-TO-EPN-OPTIONS-CLONE>"
-setenv EPNOFILEDIR "<PATH-TO-EPN-OFILE-CLONE>"
-setenv EPNTESTDIR "<PATH-TO-EPN-TEST-CLONE>"
-setenv PERL5LIB "$RIBODIR":"$EPNOPTDIR":"$EPNOFILEDIR":"$EPNTESTDIR":"$PERL5LIB"
-setenv PATH "$RIBODIR":"$PATH"
-setenv BLASTDB "$SENSORDIR":"$BLASTDB"
+export RIBOINSTALLDIR=!PATH-TO-RIBO-INSTALL-DIR!
+export RIBOSCRIPTSDIR="$RIBOINSTALLDIR/ribovore"
+export RIBOINFERNALDIR="$RIBOINSTALLDIR/infernal/binaries"
+export RIBOEASELDIR="$RIBOINSTALLDIR/infernal/binaries"
+export RIBOSEQUIPDIR="$RIBOINSTALLDIR/sequip"
+export RIBOBLASTDIR="$RIBOINSTALLDIR/ncbi-blast/bin"
+export RIBOTIMEDIR=/usr/bin
+export RRNASENSORDIR="$RIBOINSTALLDIR/rRNA_sensor"
+export PERL5LIB="$RIBOSCRIPTSDIR":"$RIBOSEQUIPDIR":"$PERL5LIB"
+export PATH="$RIBOSCRIPTSDIR":"$RIBOBLASTDIR":"$RRNASENSORDIR":"$PATH"
+export VECPLUSDIR="$RIBOINSTALLDIR/vecscreen_plus_taxonomy"
+export BLASTDB="$VECPLUSDIR/univec-files":"$RRNASENSORDIR":"$BLASTDB"
 ```
 
-You're set up on the stable master branches all the github-cloned
-packages. To do any development, you need to work on the `develop`
-branch(es), generally by creating and merging feature branches.
+or if you use C shell, add the following to your ~/.cshrc file:
 
-To switch to develop branches:
 ```bash
-   $ cd ribovore
-   $ git checkout develop
-   $ cd ../epn-options
-   $ git checkout develop
-   $ cd ../epn-ofile
-   $ git checkout develop
-   $ cd ../epn-test
-   $ git checkout develop
-   $ cd ../rRNA_sensor
-   $ git checkout develop
-   $ cd ../vecscreen_plus_taxonomy
-   $ git checkout develop
-```   
+setenv RIBOINSTALLDIR !PATH-TO-RIBO-INSTALL-DIR!
+setenv RIBOSCRIPTSDIR "$RIBOINSTALLDIR/ribovore"
+setenv RIBOINFERNALDIR "$RIBOINSTALLDIR/infernal/binaries"
+setenv RIBOEASELDIR "$RIBOINSTALLDIR/infernal/binaries"
+setenv RIBOSEQUIPDIR "$RIBOINSTALLDIR/sequip"
+setenv RIBOBLASTDIR "$RIBOINSTALLDIR/ncbi-blast/bin"
+setenv RIBOTIMEDIR /usr/bin
+setenv RRNASENSORDIR "$RIBOINSTALLDIR/rRNA_sensor"
+setenv PERL5LIB "$RIBOSCRIPTSDIR":"$RIBOSEQUIPDIR":"$PERL5LIB"
+setenv PATH "$RIBOSCRIPTSDIR":"$RIBOBLASTDIR":"$RRNASENSORDIR":"$PATH"
+setenv VECPLUSDIR "$RIBOINSTALLDIR/vecscreen_plus_taxonomy"
+setenv BLASTDB "$VECPLUSDIR/univec-files":"$RRNASENSORDIR":"$BLASTDB"
+```
+With the actual path replacing !PATH-TO-RIBO-INSTALL-DIR! above.
 
+Then, source one of those files with
+```bash
+source ~/.bashrc
+```
+Or:
+```bash
+source ~/.cshrc
+```
 For information about our git workflow, read on.
 
 # **git workflow**
@@ -168,42 +227,35 @@ want to periodically merge them in:
 ```
 
 ________________________________________________________________
-## **Making a release**
+## <a name="git-release"> </a> **Making a release**
 
 To make a release, you're going to make a *release branch* of the
-code, and of the epn-options, epn-ofile, epn-test, rRNA_sensor and
-vecscreen_plus_taxonomy repos if you made changes there as well.  You
-assign appropriate version numbers to each, test and stabilize. When
-everything is ready, you merge to `master` and tag that commit with
-the version number; then you also merge back to `develop`, and delete
-the release branch.
+code, and of the sequip, rRNA_sensor and vecscreen_plus_taxonomy repos
+if you made changes there as well. (*Note: if you made changes to infernal
+you'll want to go ahead and make a new release of infernal first, then come
+back here.) You assign appropriate version
+numbers to each, test and stabilize. When everything is ready, you
+merge to `master` and tag that commit with the version number; then
+you also merge back to `develop`, and delete the release branch.
+
+### <a name="git-release-nodependencies"> **Release process *without* new features in dependencies** </a>
 
 For example, here's the git flow for a ribovore release, depending on
-epn-options, epn-ofile, epn-test, rRNA_sensor and
+sequip, rRNA_sensor and
 vecscreen_plus_taxonomy. Suppose ribovore is currently at 0.03, and
-all of its dependencies (epn-options, epn-ofile, epn-test, rRNA_sensor
+all of its dependencies (sequip, rRNA_sensor
 and vecscreen_plus_taxonomy) are all currently at 0.02. Suppose we
 decide this release will be ribovore 0.1, and it does not depend on
 any new features in its dependencies, so we can use the last stable
-versions of those (this will be the head of the master epn-options,
-epn-ofile, epn-test, rRNA_sensor, vecscreen_plus_taxonomy git repos,
+versions of those (this will be the head of the master sequip,
+rRNA_sensor, vecscreen_plus_taxonomy git repos,
 which is what you should be using unless you made changes in any of
-those repos). To proceed we first go over to epn-options, epn-ofile
-epn-test, rRNA_sensor, and vecscreen_plus_taxonomy and just make tags:
+those repos). To proceed we first go over to sequip, rRNA_sensor, and vecscreen_plus_taxonomy and just make tags:
 
 ```bash
-   $ cd epn-options
+   $ cd sequip
    $ git checkout master
-   $ git tag -a -m "Tags epn-options 0.02 for ribovore-0.1 release" ribovore-0.1
-   $ git push origin ribovore-0.1
-   $ cd epn-ofile
-   $ git checkout master
- #NOTE: as of ribovore 0.40, we use an old version of epn-ofile (0.07) for ribovore
-   $ git tag -a -m "Tags epn-ofile 0.02 for ribovore-0.1 release" ribovore-0.1
-   $ git push origin ribovore-0.1
-   $ cd epn-test
-   $ git checkout master
-   $ git tag -a -m "Tags epn-test 0.02 for ribovore-0.1 release" ribovore-0.1
+   $ git tag -a -m "Tags sequip 0.02 for ribovore-0.1 release" ribovore-0.1
    $ git push origin ribovore-0.1
    $ cd rRNA_sensor
    $ git checkout master
@@ -240,30 +292,35 @@ When you're finished merge the ribovore release branch as follows:
    $ git branch -d release-0.1
    $ git push origin --delete release-0.1
 ```
+
+Finally, run the `install.sh` script, and make sure the installed files work.
+
+### <a name="git-release-yesdependencies"> </a> **Release process *with* new features in dependencies**
+
 Alternatively, what if our new release depends on some new features in
-epn-options. In this case, we need to make a new epn-options 0.03
+sequip. In this case, we need to make a new sequip 0.03
 release:
 
 ```bash
-   $ cd epn-options
+   $ cd sequip
    $ git checkout develop # only necessary if you're not already on develop
    $ git checkout -b release-0.03 develop
-     # Update version in epn-options.pm. Update date in README.
+     # Update version in README and .pm files (actually check sequip's analogous wiki page to be safe)
    $ git commit -a -m "Version number bumped to 0.03"
-     # do and commit any other work needed to test/stabilize epn-options release
+     # do and commit any other work needed to test/stabilize sequip release
 ```
-then go over and make the ribovore release as explained above in the
-example that bundled stable epn-options 0.02.
+then go over and make the ribovore release branch (but don't actually release) as explained above in the
+example that bundled stable sequip 0.02.
 
-When the release is ready we need to merge the epn-options release branch:
+When the ribovore release is ready we need to merge the sequip release branch:
  
 ```bash 
-   $ cd epn-options
+   $ cd sequip
    $ git checkout master
    $ git merge --no-ff -m "Merges release-0.03 branch into master" release-0.03
-   $ git tag -a -m "Tags epn-options 0.03 release" epn-options-0.03
-   $ git push origin epn-options-0.03
-   $ git tag -a -m "Tags epn-options 0.03 for ribovore-0.1 release" ribovore-0.1  # This records that ribovore-0.1 depends on epn-options 0.03
+   $ git tag -a -m "Tags sequip 0.03 release" sequip-0.03
+   $ git push origin sequip-0.03
+   $ git tag -a -m "Tags sequip 0.03 for ribovore-0.1 release" ribovore-0.1  # This records that ribovore-0.1 depends on sequip 0.03
    $ git push origin ribovore-0.1
        # Now merge release branch back to develop...
    $ git checkout develop
@@ -276,13 +333,14 @@ When the release is ready we need to merge the epn-options release branch:
 and finally, we do the same pattern on ribovore itself (see above
 'When you're finished merge the ribovore release branch as follows')
 
-Dependencies always have a tag for their own release (epn-options
+Dependencies always have a tag for their own release (sequip
 0.02), and may have additional tags for packages that depend on them
-(ribovore 0.1 bundles epn-options 0.02? Then there's a ribovore-0.1
-tag pointing to that epn-options commit object).
+(ribovore 0.1 bundles sequip 0.02? Then there's a ribovore-0.1
+tag pointing to that sequip commit object).
 
+And really finally, test the `install.sh` script to make sure it works.
 ________________________________________________________________
-## **Fixing bugs: "hotfix" branches**
+## <a name="git-hotfix"> **Fixing bugs: "hotfix" branches** </a> 
 
 If you need to fix a critical bug and make a new release immediately,
 you create a `hotfix` release with an updated version number, and the
@@ -314,21 +372,12 @@ finishing procedure is just like a release:
     $ git branch -d hotfix-0.04
 ```
 
-And make a tag in epn-options, epn-ofile, epn-test, rRNA_sensor, and vecscreen_plus_taxonomy:
+And make a tag in sequip, rRNA_sensor, and vecscreen_plus_taxonomy:
 
 ```bash
-   $ cd epn-options
+   $ cd sequip
    $ git checkout master
-   $ git tag -a -m "Tags epn-options-0.02 for ribovore-0.04 release" ribovore-0.04
-   $ git push origin ribovore-0.04
-   $ cd epn-ofile
-#NOTE: as of ribovore 0.40, we use an old version of epn-ofile (0.07) for ribovore
-   $ git checkout master
-   $ git tag -a -m "Tags epn-ofile-0.02 for ribovore-0.04 release" ribovore-0.04
-   $ git push origin ribovore-0.04
-   $ cd epn-test
-   $ git checkout master
-   $ git tag -a -m "Tags epn-test-0.02 for ribovore-0.04 release" ribovore-0.04
+   $ git tag -a -m "Tags sequip-0.02 for ribovore-0.04 release" ribovore-0.04
    $ git push origin ribovore-0.04
    $ cd rRNA_sensor
    $ git checkout master
@@ -340,9 +389,9 @@ And make a tag in epn-options, epn-ofile, epn-test, rRNA_sensor, and vecscreen_p
    $ git push origin ribovore-0.04
 ```
 
-________________________________________________________________
-________________________________________________________________
-## **Summary of main principles**
+And finally, test the 'install.sh' script to make sure it works.
+
+## <a name="git-summary"> **Summary of main principles** </a>
 
 There are two long-lived Ribovore branches: `origin/master`, and
 `origin/develop`. All other branches have limited lifetimes.
@@ -353,7 +402,7 @@ release, and vice versa.
 `develop` is for ongoing development destined to be in the next
 release. `develop` should be in a _close-to-release_ state. Another
 package (e.g. ribovore) may need to create a release of a downstream
-dependency (e.g. epn-options) at short notice. Therefore, commit objects on
+dependency (e.g. sequip) at short notice. Therefore, commit objects on
 `develop` are either small features in a single commit, or a merge of
 a finished feature branch.
 
@@ -386,51 +435,7 @@ the current release. A hotfix branch:
  * is deleted once merged
 
 ---
-# **Release checklist**
-  Optional steps only necessary for releases with significant changes
-  since last release. 
-
-  * OPTIONAL: Update the taxonomy tree file:
-  ```bash
-    $ cd /panfs/pan1/dnaorg/rrna/git-ncbi-rrna-project/taxonomy-files
-    $ update-for-ribodbmaker.sh
-    $ cp ncbi-taxonomy-tree.ribodbmaker.txt RIBODIR/taxonomy/
-    $ git add RIBODIR/taxonomy/ncbi-taxonomy-tree.ribodbmaker.txt
-  ```
-  * Update version and date in .pl scripts (including those in
-    miniscripts/), version and date in README.txt
-  * Update install*sh scripts with new version (ribovore, blastn?)
-  * Update version (search for all occurrences) in README.txt and 
-    README-ncbi-internal.txt
-  * Update $RIBODIR to git repo dir of release branch and run 
-    $RIBODIR/testfiles/do-all-tests.sh
-  * OPTIONAL: Go through entire README.txt: rerun sample runs, update 
-    output in README.txt and also check via diff output files in 
-    testfiles/.
-  * OPTIONAL: Attempt an installation with install.sh but you will have
-    to manually modify the install.sh scripts to get the previous tag,
-    or clone the current dir for ribovore and checkout the release
-    branch the tag for the release you are about to do does not yet
-    exist (but the tags for the dependencies should).
+#### The text above was borrowed and modified with permission from Sean Eddy, from the HMMER github repository.
 
 ---
-# **Post-release update of NCBI ribovore installation**
-
-```bash
-   $ cd $DOD/ssudetection/code
-   $ mv ribovore-install old-ribovore-install
-   $ mkdir ribovore-install
-     # if blast version has not changed:
-   $ mv old-ribovore-install/ncbi-blast-2.8.1+ ribovore-install
-     # if vecscreen_plus_taxonomy has not changed:
-   $ mv old-ribovore-install/vecscreen_plus_taxonomy ribovore-install
-   $ cd ribovore-install
-   $ curl -L -O github.com/nawrockie/ribovore/raw/master/install.sh
-   $ sh install.sh
-     # remove infernal-1.1.2 and directories installed by it (infernal installation was not necessary)
-   $ rm -rf bin; rm -rf lib; rm -rf share; rm -rf include
-   $ rm -rf infernal-1.1.2; rm infernal-1.1.2.tar.gz
-   # OPTIONALLY:
-   $ rm -rf ../old-ribovore-install
-```
-Then email Ilene, Rich, Anji, Barbara, and Alejandro (at least).
+#### Questions, comments or feature requests? Send a mail to eric.nawrocki@nih.gov.
