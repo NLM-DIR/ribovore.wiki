@@ -12,6 +12,7 @@
     * [Release process *with* new features in dependencies](#git-release-yesdependencies)
   * [Fixing bugs: "hotfix" branches](#git-hotfix)
   * [Summary of main principles](#git-summary)
+  * [Release checklist](#checklist)
 
 # **Installation instructions for users** <a name="install-user"> </a>
 
@@ -435,7 +436,28 @@ the current release. A hotfix branch:
  * is deleted once merged
 
 ---
-#### The text above was borrowed and modified with permission from Sean Eddy, from the HMMER github repository.
+# **Release checklist** <a name=checklist"> </a>
+  Optional steps only necessary for releases with significant changes
+  since last release. 
+
+  * OPTIONAL: Update the taxonomy tree file, see [this page](https://github.com/ncbi/ribovore/blob/master/documentation/ribodbmaker.md#creating-an-updated-ncbi-taxonomy-tree-file-for-ribodbmaker)
+  * Update version and date in scripts (including those in
+    miniscripts/), version and date in README.md
+  * Update install*sh scripts with new version (ribovore, infernal, blastn?)
+  * Update version (search for all occurrences) in documentation/*.md files
+  * Update $RIBOSCRIPTSDIR to git repo dir of release branch and run 
+    $RIBOSCRIPTSDIR/testfiles/do-all-tests.sh
+  * OPTIONAL: Go through all .md files: rerun sample runs, update 
+    output in .md files and also check via diff output files in 
+    testfiles/.
+  * Attempt an installation with `install.sh` but you will have
+    to manually modify `install.sh` to
+    checkout the release
+    branch the tag for the release you are about to do does not yet
+    exist (the tags for the dependencies may exist, if not you 
+    will need to make special changes for dependencies too).
+
+#### Much of the text above was borrowed and modified with permission from Sean Eddy, from the HMMER github repository.
 
 ---
 #### Questions, comments or feature requests? Send a mail to eric.nawrocki@nih.gov.
