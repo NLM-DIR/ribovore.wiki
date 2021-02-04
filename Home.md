@@ -445,6 +445,7 @@ the current release. A hotfix branch:
     miniscripts/), version and date in README.md
   * Update install*sh scripts with new version (ribovore, infernal, blastn?)
   * Update version (search for all occurrences) in documentation/*.md files
+  * Add release notes in RELEASE-NOTES.md
   * Update $RIBOSCRIPTSDIR to git repo dir of release branch and run 
     $RIBOSCRIPTSDIR/testfiles/do-all-tests.sh
   * OPTIONAL: Go through all .md files: rerun sample runs, update 
