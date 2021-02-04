@@ -167,7 +167,7 @@ source ~/.cshrc
 ```
 For information about our git workflow, read on.
 
-# **git workflow**
+# **git workflow** <a name="git-workflow"> </a>
 
 Ribovore uses the popular git workflow that's often just called
 "git flow". Go read the [2010 blog post by Vincent
@@ -179,7 +179,7 @@ In what follows, first we'll give concise-ish examples of the flow for normal
 development, making a release, and making a "hotfix". A summary of the
 principles and rationale follows the examples. 
 
-## **Normal development**
+## **Normal development** <a name="git-normal"> </a>
 
 Generally, for any changes you make to our code, you will make on a
 *feature* branch, off of `develop`. So first you create your branch:
@@ -204,7 +204,7 @@ gets created), and delete your feature branch:
    $ git push origin develop                  
 ```
 
-### Small features: single commits can be made to `develop`
+### Small features: single commits can be made to `develop` <a name="git-small"> </a>
 
 Alternatively, if you're sure your change is going to be a single
 commit, you can work directly on the `develop` branch.
@@ -216,7 +216,7 @@ commit, you can work directly on the `develop` branch.
    $ git push origin develop               
 ```
 
-### Big features: keeping up to date with `develop`
+### Big features: keeping up to date with `develop` <a name="git-big"> </a>
 
 If your work on a feature is taking a long time (days, weeks...), and
 if the `develop` trunk is accumulating changes you want, you might
