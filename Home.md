@@ -441,8 +441,7 @@ the current release. A hotfix branch:
   since last release. 
 
   * OPTIONAL: Update the taxonomy tree file, see [this page](https://github.com/ncbi/ribovore/blob/master/documentation/ribodbmaker.md#creating-an-updated-ncbi-taxonomy-tree-file-for-ribodbmaker)
-  * Update version and date in scripts (including those in
-    miniscripts/)
+  * Update version and date in scripts (including those in miniscripts/ (ali-apos-to-uapos.pl and alipid-taxinfo-analyze.pl)
   * Update date version in README.md
   * Update install*sh scripts with new version (ribovore, infernal, blastn?)
   * Update version (search for all occurrences) in documentation/*.md files
